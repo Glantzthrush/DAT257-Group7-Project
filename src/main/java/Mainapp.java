@@ -18,9 +18,9 @@ public class Mainapp extends Application {
             webView.getEngine().loadContent("<h1>Map not found</h1>");
         }
 
-        Scene scene = new Scene(webView, 800, 600);
+        Scene mapscene = new Scene(webView, 800, 600);
         stage.setTitle("Map");
-        stage.setScene(scene);
+        stage.setScene(mapscene);
         stage.show();
     }
 
