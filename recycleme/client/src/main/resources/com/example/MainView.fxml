@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
+   <children>
+      <StackPane style="-fx-background-color: e6fae6;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <BorderPane maxHeight="800.0" maxWidth="1200.0" prefHeight="800.0" prefWidth="1200.0">
+               <center>
+                  <BorderPane prefHeight="800.0" prefWidth="1200.0" BorderPane.alignment="CENTER">
+                     <left>
+                        <HBox prefHeight="700.0" prefWidth="265.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
+                           <children>
+                              <VBox prefHeight="700.0" prefWidth="255.0">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="83.0" prefWidth="255.0">
+                                       <children>
+                                          <ImageView fitHeight="45.0" fitWidth="59.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../images/main/logo.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Text fill="#28722a" strokeType="OUTSIDE" strokeWidth="0.0" text=" RecycleMe" wrappingWidth="209.8429718017578">
+                                             <font>
+                                                <Font name="Arial Bold" size="36.0" />
+                                             </font>
+                                          </Text>
+                                       </children>
+                                    </HBox>
+                                    <Separator prefWidth="225.0">
+                                       <VBox.margin>
+                                          <Insets left="15.0" right="15.0" />
+                                       </VBox.margin>
+                                    </Separator>
+                                    <HBox fx:id="navHome" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../style.css">
+                                       <children>
+                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../images/main/HomeIcon.png" />
+                                             </image>
+                                             <HBox.margin>
+                                                <Insets left="10.0" />
+                                             </HBox.margin>
+                                          </ImageView>
+                                          <Text fill="GREY" strokeType="OUTSIDE" strokeWidth="0.0" text="Home">
+                                             <font>
+                                                <Font size="25.0" />
+                                             </font>
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                          </Text>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets right="10.0" top="10.0" />
+                                       </VBox.margin>
+                                       <styleClass>
+                                          <String fx:value="nav-item" />
+                                          <String fx:value="nav-item:hover" />
+                                       </styleClass>
+                                    </HBox>
+                                    <HBox fx:id="navMap" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../style.css">
+                                       <children>
+                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../images/main/MapIcon.png" />
+                                             </image>
+                                             <HBox.margin>
+                                                <Insets left="10.0" />
+                                             </HBox.margin>
+                                          </ImageView>
+                                          <Text fill="GREY" strokeType="OUTSIDE" strokeWidth="0.0" text="Map">
+                                             <font>
+                                                <Font size="25.0" />
+                                             </font>
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                          </Text>
+                                       </children>
+                                       <styleClass>
+                                          <String fx:value="nav-item" />
+                                          <String fx:value="nav-item:hover" />
+                                       </styleClass>
+                                       <VBox.margin>
+                                          <Insets right="10.0" />
+                                       </VBox.margin>
+                                    </HBox>
+                                    <HBox fx:id="navGuide" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../style.css">
+                                       <children>
+                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../images/main/GuideIcon.png" />
+                                             </image>
+                                             <HBox.margin>
+                                                <Insets left="10.0" />
+                                             </HBox.margin>
+                                          </ImageView>
+                                          <Text fill="GREY" strokeType="OUTSIDE" strokeWidth="0.0" text="Guide">
+                                             <font>
+                                                <Font size="25.0" />
+                                             </font>
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                          </Text>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets right="10.0" />
+                                       </VBox.margin>
+                                       <styleClass>
+                                          <String fx:value="nav-item" />
+                                          <String fx:value="nav-item:hover" />
+                                       </styleClass>
+                                    </HBox>
+                                    <HBox fx:id="navQuiz" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../style.css">
+                                       <children>
+                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../images/main/QuizIcon.png" />
+                                             </image>
+                                             <HBox.margin>
+                                                <Insets left="10.0" />
+                                             </HBox.margin>
+                                          </ImageView>
+                                          <Text fill="GREY" strokeType="OUTSIDE" strokeWidth="0.0" text="Quiz">
+                                             <font>
+                                                <Font size="25.0" />
+                                             </font>
+                                             <HBox.margin>
+                                                <Insets left="20.0" />
+                                             </HBox.margin>
+                                          </Text>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets right="10.0" />
+                                       </VBox.margin>
+                                       <styleClass>
+                                          <String fx:value="nav-item" />
+                                          <String fx:value="nav-item:hover" />
+                                       </styleClass>
+                                    </HBox>
+                                 </children>
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </left>
+                     <center>
+                        <TitledPane fx:id="titledPane" collapsible="false" prefHeight="700.0" prefWidth="899.0" style="-fx-alignment: CENTER; -fx-background-radius: 15;" stylesheets="@../../style.css" text="title" textAlignment="CENTER" textFill="#28722a" BorderPane.alignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                           <content>
+                              <AnchorPane fx:id="contentArea" prefHeight="660.0" prefWidth="897.0" />
+                           </content>
+                        </TitledPane>
+                     </center>
+                     <right>
+                        <Pane prefHeight="700.0" prefWidth="36.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER" />
+                     </right>
+                     <top>
+                        <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="1200.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
+                           <children>
+                              <Button fx:id="closeButton" alignment="TOP_LEFT" mnemonicParsing="false" stylesheets="@../../style.css">
+                                 <graphic>
+                                    <ImageView fitHeight="40.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../images/main/CloseButtonIcon.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <HBox.margin>
+                                    <Insets right="10.0" top="10.0" />
+                                 </HBox.margin>
+                                 <styleClass>
+                                    <String fx:value="button-clear" />
+                                    <String fx:value="button-clear:pressed" />
+                                    <String fx:value="button-clear:hover" />
+                                 </styleClass>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </top>
+                  </BorderPane>
+               </center>
+            </BorderPane>
+         </children>
+      </StackPane>
+   </children>
+</AnchorPane>
