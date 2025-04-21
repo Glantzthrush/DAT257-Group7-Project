@@ -1,8 +1,11 @@
 
 package com.example.model;
 
+import java.io.Serializable;
 
-public class Answer {
+
+public class Answer implements Serializable, Visitable {
+    
     private String answer;
     private boolean isCorrect;
     private int id;
@@ -29,6 +32,9 @@ public class Answer {
     public void setId(int id) {
         this.id = id;
     }
+
+    
+
     @Override
     public String toString() {
         return "Answers{" +
@@ -36,5 +42,11 @@ public class Answer {
                 ", isCorrect=" + isCorrect +
                 ", id=" + id +
                 '}';
+    }
+
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }
