@@ -11,3 +11,10 @@ CREATE TABLE answers(
     question_id INT NOT NULL,
     FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
 );
+
+CREATE TABLE items(
+    name TEXT PRIMARY KEY,
+    image_address TEXT NOT NULL,
+    bin TEXT NOT NULL,
+    info TEXT NOT NULL
+);

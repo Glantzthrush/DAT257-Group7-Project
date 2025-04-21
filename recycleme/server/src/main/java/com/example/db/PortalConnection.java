@@ -5,10 +5,14 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 import com.example.model.Answer;
+import com.example.model.Item;
 import com.example.model.Question;
+
 
 public final class PortalConnection {
     private static PortalConnection instance;
@@ -64,6 +68,24 @@ public final class PortalConnection {
             }
         }
         return null;
+    }
+
+
+    public List<Item> getItems() throws SQLException {
+        List<Item> items = new ArrayList<>();
+        String sql = "SELECT * FROM items";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                items.add(new Item(
+                    rs.getString("name"),
+                    rs.getString("image_address"),
+                    rs.getString("bin"),
+                    rs.getString("info")
+                ));
+            }
+        }
+        return items;
     }
 
     public static PortalConnection getInstance() {

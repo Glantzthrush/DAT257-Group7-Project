@@ -1,10 +1,11 @@
 
 package com.example.model;
 
+import java.io.Serializable;
 
-public class Question{
-    private  String question;
-    private  int id;
+public class Question implements Serializable, Visitable{
+    private String question;
+    private int id;
     private String description;
     private String image_address;
     private byte[] image;
@@ -39,13 +40,19 @@ public class Question{
     public void setImage(byte[] image) {
         this.image = image;
     }
-    public String getImage_address() {
+    public String getImageAddress() {
         return image_address;
     }
     
-    public void setImage_address(String image_adress) {
+    public void setImageAddress(String image_adress) {
         this.image_address = image_adress;
     }
+    
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+
     @Override
     public String toString() {
         return "Questions{" +
