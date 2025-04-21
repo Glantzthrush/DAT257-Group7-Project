@@ -66,7 +66,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.1.0</version>
         <configuration>
-          <mainClass>com.example.App</mainClass> <!-- byt om du har annan main-klass -->
+          <mainClass>com.example.server.SocketServer</mainClass> <!-- byt om du har annan main-klass -->
         </configuration>
       </plugin>
 
