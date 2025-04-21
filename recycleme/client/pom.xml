@@ -25,6 +25,15 @@
       <classifier>mac</classifier>
     </dependency>
 
+  <!-- SceneBuilder -->
+    <dependency>
+  <groupId>org.openjfx</groupId>
+  <artifactId>javafx-fxml</artifactId>
+  <version>${javafx.version}</version>
+  <classifier>mac</classifier>
+</dependency>
+
+
     <!-- PostgreSQL JDBC -->
     <dependency>
       <groupId>org.postgresql</groupId>
@@ -53,7 +62,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.1.0</version>
         <configuration>
-          <mainClass>com.example.client.App</mainClass> <!-- byt om du har annan main-klass -->
+          <mainClass>com.example.Main</mainClass> <!-- byt om du har annan main-klass -->
         </configuration>
       </plugin>
 

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="660.0" prefWidth="897.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.quiz.QuizController">
+   <children>
+      <BorderPane prefHeight="631.0" prefWidth="868.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <bottom>
+            <StackPane prefHeight="110.0" prefWidth="868.0" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="110.0" prefWidth="868.0" StackPane.alignment="CENTER">
+                     <children>
+                        <ImageView fx:id="organicBin" fitHeight="110.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/quiz/OrganicBinClosed.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="cardboardBin" fitHeight="110.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/quiz/CardboardBinClosed.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="paperBin" fitHeight="110.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/quiz/PaperBinClosed.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="glassBin" fitHeight="110.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/quiz/GlassBinClosed.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="metalBin" fitHeight="110.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/quiz/MetalBinClosed.png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fx:id="plasticBin" fitHeight="110.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/quiz/PlasticBinClosed.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+               </children>
+            </StackPane>
+         </bottom>
+         <top>
+            <VBox prefHeight="112.0" prefWidth="868.0" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox prefHeight="29.0" prefWidth="868.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Question: x/100">
+                           <font>
+                              <Font name="Arial Bold" size="18.0" />
+                           </font>
+                        </Text>
+                        <Pane prefHeight="29.0" prefWidth="622.0" />
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Points: x/100">
+                           <font>
+                              <Font name="Arial Bold" size="18.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="82.0" prefWidth="1117.0">
+                     <children>
+                        <Button mnemonicParsing="false" stylesheets="@../../style.css">
+                           <styleClass>
+                              <String fx:value="button-clear" />
+                              <String fx:value="button-clear:pressed" />
+                              <String fx:value="button-clear:hover" />
+                           </styleClass>
+                           <graphic>
+                              <ImageView fitHeight="60.0" fitWidth="71.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../images/quiz/HelpButtonIcon.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets right="20.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+         </top>
+         <center>
+            <VBox prefHeight="409.0" prefWidth="868.0" BorderPane.alignment="CENTER">
+               <children>
+                  <StackPane prefHeight="47.0" prefWidth="868.0">
+                     <children>
+                        <Text fill="GREY" strokeType="OUTSIDE" strokeWidth="0.0" text="Drag the apple to the correct sorting bin.">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </StackPane>
+                  <Pane prefHeight="364.5" prefWidth="868.0">
+                     <children>
+                        <ImageView fx:id="apple" fitHeight="135.0" fitWidth="153.0" layoutX="373.0" layoutY="85.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/AppleObject.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </Pane>
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
+   </children>
+</AnchorPane>
