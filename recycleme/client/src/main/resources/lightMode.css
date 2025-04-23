@@ -1,0 +1,141 @@
+
+/* dark-theme.css */
+
+/* General background and text color */
+.outlineLightGreen {
+    -fx-background-color: #ECFDF5; /* Dark background color */
+    -fx-text-fill: black; /* White text color */
+}
+
+/* Background for the main content area */
+.innerStackPaneLighterGreen {
+    -fx-background-color: white;
+    -fx-opacity: 0.5; /* Dark background */
+}
+
+/* Sidebar */
+.backgroundDarkestGreen {
+    -fx-background-color: white; /* Slightly lighter dark color for the sidebar */
+}
+
+.titlePaneInnerWindow {
+    -fx-background-color: #10392c; /*Dark background for the vertical layout */
+    -fx-text-fill: #e4e4e7; /* White text color */
+
+
+}
+
+.titled-pane > .title {
+    -fx-background-color: #ECFDF5;
+    -fx-alignment: center-left;
+    -fx-background-radius: 8 8 0 0;
+
+}
+
+.titled-pane > .content {
+    -fx-background-color: white;
+    -fx-border-width: 1 0 0 0;
+}
+.vbox .backgroundDarkestGreen {
+    -fx-background-color: #333b46; /* Dark background for horizontal layout items */
+}
+
+/* Navigation buttons in the sidebar */
+.nav-item {
+    -fx-background-color: transparent; /* Transparent background */
+    -fx-text-fill: #e4e4e7; /* Light gray text color */
+}
+
+.nav-item:hover {
+    -fx-background-color: #065f46; /* Slightly lighter background when hovered */
+    -fx-text-fill: #34d399; /* White text color when hovered */
+}
+
+/* Titled Pane */
+.titled-pane {
+    -fx-background-color: #064e3b; /* Dark background color for the titled pane */
+    -fx-text-fill: white; /* White text color */
+    -fx-font-size: 18px; /* Font size for the title */
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #444c56; /* Dark button background */
+    -fx-text-fill: white; /* White text color */
+    -fx-border-color: #555a63; /* Lighter border color */
+    -fx-border-radius: 5px; /* Rounded corners */
+}
+
+.button:hover {
+    -fx-background-color: #555a63; /* Lighter button background on hover */
+}
+
+.button:pressed {
+    -fx-background-color: #666f7b; /* Even lighter background when pressed */
+}
+
+/* Close Button */
+.button-clear {
+    -fx-background-color: transparent; /* Transparent background */
+    -fx-text-fill: white; /* White text color */
+    -fx-border-color: transparent; /* No border */
+}
+
+.button-clear:hover {
+    -fx-background-color: #555a63; /* Hover color */
+}
+
+/* Text and Labels */
+.text {
+    -fx-fill: #c3ceca; /* White text for all text elements */
+}
+
+/* Inputs like TextFields */
+.text-field, .text-area {
+    -fx-background-color: #3a434f; /* Dark input field */
+    -fx-text-fill: white; /* White text */
+    -fx-prompt-text-fill: #777777; /* Lighter placeholder text */
+    -fx-border-color: #555a63; /* Lighter border */
+}
+
+.text-field:hover, .text-area:hover {
+    -fx-border-color: #777777; /* Lighten border on hover */
+}
+
+/* ListView or TableView */
+.list-view {
+    -fx-background-color: #3a434f; /* Dark background for list */
+    -fx-text-fill: white; /* White text */
+}
+
+.table-view {
+    -fx-background-color: #3a434f; /* Dark background for table */
+    -fx-text-fill: white; /* White text */
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #444c56; /* Dark header background */
+}
+
+.table-view .cell {
+    -fx-background-color: #3a434f; /* Dark cell background */
+    -fx-text-fill: white; /* White text */
+}
+.nav-item:hover {
+    -fx-background-color: #059669;
+}
+.nav-item {
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+}
+
+.nav-item-active {
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #064E3B;
+}
+
+.nav-item-active:hover {
+    -fx-background-color: #34D399;
+}
+

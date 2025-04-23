@@ -1,10 +1,12 @@
 package com.example;
 
 import java.io.IOException;
+import java.util.Objects;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.Node;
@@ -21,7 +23,7 @@ public class MainController {
     @FXML private TitledPane titledPane;
     
     private HBox currentlyActive = null;
-    
+    private boolean isDarkTheme = false;
 
     public void initialize() {
         closeButton.setOnAction(e -> Platform.exit());
@@ -33,7 +35,20 @@ public class MainController {
         handleNavClick(navHome);
         setContent("/com/example/HomeView.fxml", "Home");
     }
-    
+    @FXML
+    private void toggleTheme() {
+        Scene scene = Main.getMainScene();
+        scene.getStylesheets().clear(); // Clear existing stylesheets
+
+        if (isDarkTheme) {
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/lightMode.css")).toExternalForm());
+
+        } else {
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/darkMode.css")).toExternalForm());
+        }
+
+        isDarkTheme = !isDarkTheme;
+    }
 
     @FXML
     private void handleNavClick(HBox clicked) {

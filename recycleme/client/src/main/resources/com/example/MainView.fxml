@@ -1,31 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TitledPane?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" styleClass="root" stylesheets="@../../darkMode.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" styleClass="outlineLightGreen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
    <children>
-      <StackPane styleClass="outlineLightGreen" stylesheets="@../../darkMode.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <StackPane styleClass="outlineLightGreen"  AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
          <children>
-            <BorderPane maxHeight="800.0" maxWidth="1200.0" prefHeight="800.0" prefWidth="1200.0">
+            <BorderPane prefHeight="800.0" prefWidth="1200.0">
                <center>
-                  <BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="backgroundDarkestGreen" stylesheets="@../../darkMode.css" BorderPane.alignment="CENTER">
+                  <BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="backgroundDarkestGreen"  BorderPane.alignment="CENTER">
                      <left>
-                        <HBox prefHeight="661.0" prefWidth="265.0" styleClass="backgroundDarkestGreen" stylesheets="@../../darkMode.css" BorderPane.alignment="CENTER">
+                        <HBox prefHeight="661.0" prefWidth="265.0" styleClass="backgroundDarkestGreen"  BorderPane.alignment="CENTER">
                            <children>
                               <VBox prefHeight="639.0" prefWidth="255.0">
                                  <children>
@@ -48,7 +38,7 @@
                                           <Insets left="15.0" right="15.0" />
                                        </VBox.margin>
                                     </Separator>
-                                    <HBox fx:id="navHome" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../darkMode.css">
+                                    <HBox fx:id="navHome" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" >
                                        <children>
                                           <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -75,7 +65,7 @@
                                           <String fx:value="nav-item:hover" />
                                        </styleClass>
                                     </HBox>
-                                    <HBox fx:id="navMap" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../darkMode.css">
+                                    <HBox fx:id="navMap" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" >
                                        <children>
                                           <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -102,7 +92,7 @@
                                           <Insets right="10.0" />
                                        </VBox.margin>
                                     </HBox>
-                                    <HBox fx:id="navGuide" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../darkMode.css">
+                                    <HBox fx:id="navGuide" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" >
                                        <children>
                                           <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -129,7 +119,7 @@
                                           <String fx:value="nav-item:hover" />
                                        </styleClass>
                                     </HBox>
-                                    <HBox fx:id="navQuiz" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" stylesheets="@../../darkMode.css">
+                                    <HBox fx:id="navQuiz" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0" >
                                        <children>
                                           <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
@@ -165,20 +155,20 @@
                         </HBox>
                      </left>
                      <center>
-                        <TitledPane fx:id="titledPane" animated="false" collapsible="false" prefHeight="713.0" prefWidth="899.0" style="-fx-alignment: CENTER; -fx-background-radius: 15;" styleClass="titlePaneInnerWindow" stylesheets="@../../darkMode.css" text="title" textAlignment="CENTER" textFill="#28702a" BorderPane.alignment="CENTER">
+                        <TitledPane fx:id="titledPane" animated="false" collapsible="false" prefHeight="713.0" prefWidth="899.0" style="-fx-alignment: CENTER; -fx-background-radius: 15;" styleClass="titlePaneInnerWindow"  text="title" textAlignment="CENTER" textFill="#28702a" BorderPane.alignment="CENTER">
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font>
                            <content>
-                              <AnchorPane fx:id="contentArea" prefHeight="668.0" prefWidth="899.0" styleClass="titlePaneInnerWindow" stylesheets="@../../darkMode.css" />
+                              <AnchorPane fx:id="contentArea" prefHeight="668.0" prefWidth="899.0" styleClass="titlePaneInnerWindow"  />
                            </content>
                         </TitledPane>
                      </center>
                      <right>
-                        <Pane prefHeight="700.0" prefWidth="36.0" styleClass="backgroundDarkestGreen" stylesheets="@../../darkMode.css" BorderPane.alignment="CENTER" />
+                        <Pane prefHeight="700.0" prefWidth="36.0" styleClass="backgroundDarkestGreen"  BorderPane.alignment="CENTER" />
                      </right>
                      <top>
-                        <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="1200.0" styleClass="backgroundDarkestGreen" stylesheets="@../../darkMode.css" BorderPane.alignment="CENTER">
+                        <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="1200.0" styleClass="backgroundDarkestGreen"  BorderPane.alignment="CENTER">
                            <children>
                               <Button fx:id="closeButton" alignment="TOP_LEFT" mnemonicParsing="false" stylesheets="@../../style.css">
                                  <graphic>
@@ -205,7 +195,7 @@
             </BorderPane>
          </children>
       </StackPane>
-      <ToggleButton fx:id="themeButton" layoutY="700.0" mnemonicParsing="false" text="Theme" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0">
+      <ToggleButton fx:id="themeButton" layoutY="700.0" mnemonicParsing="false" onAction="#toggleTheme" text="Theme" AnchorPane.bottomAnchor="6.0" AnchorPane.leftAnchor="5.0">
          <graphic>
             <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
          </graphic></ToggleButton>
