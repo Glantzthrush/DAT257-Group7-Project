@@ -121,21 +121,23 @@
     -fx-background-color: #3a434f; /* Dark cell background */
     -fx-text-fill: white; /* White text */
 }
-.nav-item:hover {
-    -fx-background-color: #059669;
-}
+
+/* Navigationfield */
 .nav-item {
     -fx-cursor: hand;
     -fx-background-color: transparent;
     -fx-background-radius: 10;
 }
 
+.nav-item:hover {
+    -fx-background-color: #f2fdf2;
+}
+
 .nav-item-active {
-    -fx-background-color: #ECFDF5;
-    -fx-text-fill: #064E3B;
+    -fx-background-color: #e6fae6;
 }
 
 .nav-item-active:hover {
-    -fx-background-color: #34D399;
+    -fx-background-color: #d4fdd4;
 }
 
