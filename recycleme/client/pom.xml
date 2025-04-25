@@ -11,18 +11,17 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
-    <javafx.version>21</javafx.version>
+    <maven.compiler.source>24</maven.compiler.source>
+    <maven.compiler.target>24</maven.compiler.target>
+    <javafx.version>24</javafx.version>
   </properties>
 
   <dependencies>
-    <!-- JavaFX GUI (macOS) -->
+    <!-- JavaFX GUI -->
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-controls</artifactId>
       <version>${javafx.version}</version>
-      <classifier>mac</classifier>
     </dependency>
 
   <!-- SceneBuilder -->
@@ -30,7 +29,6 @@
   <groupId>org.openjfx</groupId>
   <artifactId>javafx-fxml</artifactId>
   <version>${javafx.version}</version>
-  <classifier>mac</classifier>
 </dependency>
 
 
@@ -53,6 +51,16 @@
         <configuration>
           <source>${maven.compiler.source}</source>
           <target>${maven.compiler.target}</target>
+        </configuration>
+      </plugin>
+
+      <!-- JavaFX plugin -->
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <version>0.0.8</version>
+        <configuration>
+          <mainClass>com.example.Main</mainClass>
         </configuration>
       </plugin>
 
