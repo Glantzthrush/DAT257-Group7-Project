@@ -8,6 +8,8 @@ import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 
+import javafx.scene.web.WebEngine;
+
 import java.net.URL;
 import java.util.Objects;
 
@@ -21,6 +23,7 @@ public class Main extends Application {
         mainScene = new Scene(root);
         mainScene.getStylesheets().clear();
         mainScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/lightMode.css")).toExternalForm());
+
 
         // Icon
         Image icon = new Image(Objects.requireNonNull(getClass().getResource("/images/main/logo.png")).toExternalForm());
