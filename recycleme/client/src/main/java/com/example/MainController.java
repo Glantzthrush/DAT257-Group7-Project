@@ -1,6 +1,7 @@
 package com.example;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.Objects;
 
 import javafx.application.Platform;
@@ -8,9 +9,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.Node;
 import javafx.scene.control.TitledPane;
+import javafx.scene.web.WebView;
 
 public class MainController {
 
@@ -34,6 +37,7 @@ public class MainController {
 
         handleNavClick(navHome);
         setContent("/com/example/HomeView.fxml", "Home");
+
     }
     @FXML
     private void toggleTheme() {
@@ -76,6 +80,8 @@ public class MainController {
                 break;
         }
     }
+
+
 
 
     private void setContent(String fxmlPath, String title) {
