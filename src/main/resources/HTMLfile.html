@@ -18,7 +18,39 @@
 <div id="map"></div>
 <script>
 
-    var map = L.map('map').setView([59.3293, 18.0686], 12); // Stockholm coords
+    // Function takes municipality code, calls for the API, retrieves the AVS properties and displays them on the map
+    async function getPosition(municipality) {
+        const apiUrl = `https://avfallshubben.avfallsverige.se/publicapi/GetAvsListByMunicipalityCode?municipalityCode=${municipality}`;
+
+        try {
+            // Establish a connection with the URL
+            const response = await fetch(apiUrl, {method: 'GET',headers: {
+                    'Accept': 'text/json',
+                    'Authorization': 'Basic bHVkd2lnYmFAc3R1ZGVudC5jaGFsbWVycy5zZTpnelo0OXUzeW5ZdWMzYQ=='
+                    }})
+            if (!response.ok) throw new Error('No response');
+            const data = await response.json(); // Turn the response into json format
+
+            // Loop through all AVS to get latitude, longitude, name
+            data.forEach(AVS => {
+                var lat = parseFloat(AVS.lat);
+                var long = parseFloat(AVS.long);
+                var AVS_name = AVS.name;
+
+                // Create a pin on the map for every AVS
+            var pin = L.marker([lat, long], {title: AVS_name}).addTo(map)
+                .bindPopup(`Name: ${AVS_name}`)
+                .openPopup();
+
+            })
+
+
+        } catch (error) {
+            console.error('Error in getPosition function:', error);
+        }
+    }
+
+    var map = L.map('map').setView([57.70716, 11.96679], 12); // Gothenburg coordinates
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
@@ -27,10 +59,11 @@
     // Adds a search-function
     L.Control.geocoder().addTo(map);
 
-    // Example marker (waste site)
-    var waste = L.marker([59.3293, 18.0686],{title: "waste"}).addTo(map)
-        .bindPopup('Example Waste Management Area')
-        .openPopup()
+
+    var municipality = 1490; // Municipality code for Borås
+
+    getPosition(municipality); // Create pins for all AVS in Borås
+
 
 
 
