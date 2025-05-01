@@ -6,12 +6,12 @@
 
 <AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.HomeController">
    <children>
-      <ScrollPane layoutX="14.0" layoutY="47.0" prefHeight="286.0" prefWidth="308.0">
+      <ScrollPane fitToWidth="true" layoutX="14.0" layoutY="47.0" prefHeight="286.0" prefWidth="375.0">
          <content>
-            <FlowPane fx:id="pinListPane" prefHeight="284.0" prefWidth="306.0" />
+            <FlowPane fx:id="pinListPane" prefHeight="284.0" prefWidth="365.0" vgap="5.0" />
          </content>
       </ScrollPane>
-      <AnchorPane fx:id="mapPane" layoutX="330.0" layoutY="14.0" prefHeight="317.0" prefWidth="553.0" AnchorPane.leftAnchor="330.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0" />
+      <AnchorPane fx:id="mapPane" layoutX="330.0" layoutY="14.0" prefHeight="317.0" prefWidth="500.0" AnchorPane.leftAnchor="392.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="14.0" />
       <Label layoutX="14.0" layoutY="14.0" prefHeight="26.0" prefWidth="103.0" text="Nearest pins">
          <graphic>
             <ImageView fitHeight="24.0" fitWidth="29.0" pickOnBounds="true" preserveRatio="true">

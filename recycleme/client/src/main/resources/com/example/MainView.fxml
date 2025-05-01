@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TitledPane?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
    <children>
       <StackPane minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
          <children>
@@ -74,33 +64,6 @@
                                           <String fx:value="nav-item" />
                                           <String fx:value="nav-item:hover" />
                                        </styleClass>
-                                    </HBox>
-                                    <HBox fx:id="navMap" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0">
-                                       <children>
-                                          <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@../../images/main/MapIcon.png" />
-                                             </image>
-                                             <HBox.margin>
-                                                <Insets left="10.0" />
-                                             </HBox.margin>
-                                          </ImageView>
-                                          <Text fill="GREY" strokeType="OUTSIDE" strokeWidth="0.0" text="Map">
-                                             <font>
-                                                <Font size="25.0" />
-                                             </font>
-                                             <HBox.margin>
-                                                <Insets left="20.0" />
-                                             </HBox.margin>
-                                          </Text>
-                                       </children>
-                                       <styleClass>
-                                          <String fx:value="nav-item" />
-                                          <String fx:value="nav-item:hover" />
-                                       </styleClass>
-                                       <VBox.margin>
-                                          <Insets right="10.0" />
-                                       </VBox.margin>
                                     </HBox>
                                     <HBox fx:id="navGuide" alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="245.0">
                                        <children>

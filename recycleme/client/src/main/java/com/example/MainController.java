@@ -31,7 +31,6 @@ public class MainController {
     public void initialize() {
         closeButton.setOnAction(e -> Platform.exit());
         navHome.setOnMouseClicked(e -> handleNavClick(navHome));
-        navMap.setOnMouseClicked(e -> handleNavClick(navMap));
         navGuide.setOnMouseClicked(e -> handleNavClick(navGuide));
         navQuiz.setOnMouseClicked(e -> handleNavClick(navQuiz));
 
@@ -72,9 +71,6 @@ public class MainController {
                 break;
             case "navGuide":
                 setContent("/com/example/GuideView.fxml", "Guide");
-                break;
-            case "navMap":
-                setContent("/com/example/MapView.fxml", "Map");
                 break;
             default:
                 break;

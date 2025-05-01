@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.guide.GuideCardController;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -9,26 +10,48 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import netscape.javascript.JSObject;
 
+
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Flow;
 
-public class HomeController{
+public class HomeController {
 
-
-
+    private static HomeController instance;
+    private final PinListItemController pinlistitemcontroller = new PinListItemController();
     @FXML
     private AnchorPane mapPane ;
     @FXML
     private FlowPane pinListPane;
 
+    public static HomeController getInstance() {return instance;}
+
     public void initialize() {
+        instance = this;
         loadMap();
+    }
+
+    public AnchorPane createPinlistItem(String name, String address) throws IOException {
+        try{FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/PinListItem.fxml"));
+            AnchorPane pane = loader.load();
+
+        PinListItemController controller = loader.getController();
+        AnchorPane card = loader.load();
+
+        //controller.setPinListItemName(name);
+        //controller.setPinListItemAddress(address);
+
+        return pane;
+        }catch (IOException e){
+            throw new RuntimeException(e);
+        }
     }
 
  private void loadMap() {
@@ -55,28 +78,14 @@ public class HomeController{
 
 // Add the WebView to your contentArea
          mapPane.getChildren().add(webView);
-         Label testLabel = new Label("Test Label");
-         pinListPane.getChildren().add(testLabel);
-         PinListItemController testItem = new PinListItemController();
-         testItem.setPinListItemName("Test Name");
-         testItem.setPinListItemAddress("Test Address");
-         pinListPane.getChildren().add(testItem);
-
      });
     }
+
     public void updateNearestPins() {
-        pinListPane.getChildren().clear();
-        // Implement the logic to update the nearest pins on the map
-        // This could involve calling a JavaScript function in the WebView
-        // or updating the data source for the map.
-
         List<AVS> pins = BridgeAPI.getAVSList();
-
         for (AVS i : pins){
-            PinListItemController pinlist = new PinListItemController();
-            pinlist.setPinListItemName((i.getName()));
-            pinlist.setPinListItemAddress((i.getAddress()));
-            pinListPane.getChildren().add(pinlist);
+            System.out.println(i.getName() + " " + i.getAddress());
+            pinListPane.getChildren().add(pinlistitemcontroller.createPinListItem(i.getName(), i.getAddress()));
         }
     }
 

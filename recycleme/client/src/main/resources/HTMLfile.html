@@ -52,15 +52,8 @@
             console.error('Error in getPosition function:', error);
         }
 
-        /*async function fetchData() {
-            const response = await fetch("https://api.example.com/data");
-            const json = await response.json();
-            // Send data to Java
-            window.java.receiveData(JSON.stringify(json));
-        }
-
-         */
     }
+
     var map = L.map('map').setView([57.70716, 11.96679], 12); // Stockholm coords
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
