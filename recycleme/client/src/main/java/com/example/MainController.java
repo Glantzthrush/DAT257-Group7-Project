@@ -1,6 +1,7 @@
 package com.example;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.Objects;
 
 import javafx.application.Platform;
@@ -8,9 +9,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.Node;
 import javafx.scene.control.TitledPane;
+import javafx.scene.web.WebView;
 
 public class MainController {
 
@@ -28,12 +31,12 @@ public class MainController {
     public void initialize() {
         closeButton.setOnAction(e -> Platform.exit());
         navHome.setOnMouseClicked(e -> handleNavClick(navHome));
-        navMap.setOnMouseClicked(e -> handleNavClick(navMap));
         navGuide.setOnMouseClicked(e -> handleNavClick(navGuide));
         navQuiz.setOnMouseClicked(e -> handleNavClick(navQuiz));
 
         handleNavClick(navHome);
         setContent("/com/example/HomeView.fxml", "Home");
+
     }
     @FXML
     private void toggleTheme() {
@@ -69,13 +72,12 @@ public class MainController {
             case "navGuide":
                 setContent("/com/example/GuideView.fxml", "Guide");
                 break;
-            case "navMap":
-                setContent("/com/example/MapView.fxml", "Map");
-                break;
             default:
                 break;
         }
     }
+
+
 
 
     private void setContent(String fxmlPath, String title) {

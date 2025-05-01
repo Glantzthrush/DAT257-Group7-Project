@@ -1,7 +1,124 @@
 package com.example.guide;
 
-public class GuideController {
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 
-    public void initialize() {}
-    
+import java.io.IOException;
+
+//TODO: fix scrollpane so it fits window
+//TODO: fix/remove the gloomy effect (rn VBox has color black to make it more visible)
+//TODO: wrap text doesnt work....
+
+public class GuideController {
+    @FXML private VBox VBoxGuideCardsContainer;
+    @FXML private Label GuideCardTitle;
+    @FXML private Label GuideCardDescription;
+    @FXML private ImageView GuideCardImage;
+
+    public void setCardData(String title, String description, String imagePath) {
+        GuideCardTitle.setText(title);
+        GuideCardDescription.setText(description);
+        GuideCardImage.setImage(new Image(getClass().getResourceAsStream(imagePath)));
+    }
+
+    public void initialize() {
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Pant",
+                "In this category, you recycle plastic bottles and aluminium cans that have a pant text displayed. These bottles are either recycled back to a new bottle/can, or made into items like zip ties or plastic pallets.",
+                "/images/GuideImages/pant.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Food Waste",
+                "Recycle all types of food, like spoiled food and food scraps. The energy converted from recycling food is used to create heat or car fuel. It can also be used to create nourishment for growing more food.",
+                "/images/GuideImages/food_waste.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Garden Waste",
+                "More or less, anything regarding biomaterial originating from your garden can be recycled in this category. This includes sticks, twigs, branches, dirt, etc. One important note is to not recycle invasive species as this puts a risk of spreading the species even further in the environment. For the invasive species, these can be recycled as combustible waste, i.e waste that is safe to burn.",
+                "/images/GuideImages/garden_waste.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Fabrics",
+                "In this category you can recycle any and all fabrics as long as they do not contain any harmful materials. The fabrics themselves need to be dry and clean before recycling. In some areas the fabrics are supposed to be contained in plastic bags when recycled. If the fabrics are contaminated, they are to be recycled as hazardous waste instead. The recycled fabrics are either reused, i.e perfectly good clothing can be reused, the fabrics are recycled to fractions (extracting the color or material), used as e.g isolations, or incinerated for energy.",
+                "/images/GuideImages/fabrics.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Salvage",
+                "This category is all about reuse. Second-hand stores and similar can use the items inside and resell to others. The rule for this category is mostly to ask yourself; “Can this still be used by somebody else”.  If the answer is a resounding yes, then it should go in the salvage category.",
+                "/images/GuideImages/salvage.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Solid waste",
+                "This category involves waste that is “bulky”. Examples of solid waste could be; broken furniture, bathtubs,  tools without battery or cables, metal items such as frying pans. Before recycling an item as solid waste, think if it can be recycled as any of the other categories first. The waste in this category is later recycled by workers as best as possible, and the leftovers are stationed at a landfill.",
+                "/images/GuideImages/solid_waste.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Paper packaging",
+                "Examples of paper packaging include pasta and cereal packages, milk and juice packaging, sugar and flour bags, paper carrier bags, cardboard packaging from TV, stereos and furniture, wrapping paper and more. Leave your paper packaging at a recycling station so that new paper packaging can be made.",
+                "/images/GuideImages/paper_packaging.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Glass packaging",
+                "Sort and leave colored and uncolored glass packaging separately at a recycling station. In order for glass packaging to be recycled, it must not be mixed with other items. Ceramics, porcelain, drinking glasses and other glass products that are not packaging should therefore not be left in the glass packaging recycling container.",
+                "/images/GuideImages/glass_packaging.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Metal packaging",
+                "Leave all metal packaging to recycling. Even small ones, such as caps, lids, the foil on creme fraiche jar and screw caps. They are all important. Examples of metal packaging include tin cans, spray cans, tubes, caps, lids, paint cans (dry and scraped).",
+                "/images/GuideImages/metal_packaging.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Plastic packaging",
+                "All plastic packaging, both hard and soft, must be sent for recycling. Examples of plastic packaging include plastic carrier bags, plastic bags, plastic tubes, refill packaging, plastic foil and film, inner bags in cereal packaging, bottles, jars, small cans and buckets (jam, yoghurt), chip bags and styrofoam.",
+                "/images/GuideImages/plastic_packaging.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Newspapers and other printed matter",
+                "Newspapers, magazines, catalogues, brochures, office paper, writing and drawing paper, paperbacks, flyers and other printed matter can be recycled. Remove plastic wrapping around newspapers and advertisements and leave these as plastic packaging. The wrapping paper around printer paper is left as paper packaging. You don’t need to remove staples, spirals, etc. from newspapers or notebooks. They are separated with magnets and sent to metal recycling.",
+                "/images/GuideImages/newspapers.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Batteries",
+                "Batteries can contain mercury, cadmium and lead. Substances that cause great harm if released into the environment. Loose small batteries are left in a battery case or similar container. Products with built-in batteries are disposed of together with other electrical waste, usually at the municipality’s recycling center. Car batteries are left at the municipality’s recycling center or similar or to those who sell car batteries.",
+                "/images/GuideImages/batteries.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Electronic waste",
+                "It is important that you return your electrical waste for recycling, as it contains materials that can be turned into new products. For example, metals can be recycled as many times as you want without losing quality. Electronic waste can also contain environmentally hazardous substances. Mercury, lead, cadmium and freons are dangerous for both humans and nature. By returning electronic waste for recycling, we save natural resources and contribute to a cleaner environment.",
+                "/images/GuideImages/electronic_waste.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Hazardous waste",
+                "Hazardous waste includes anything that may be toxic, carcinogenic, corrosive, mutagenic, environmentally hazardous, infectious or flammable. In a typical household, this could include chemicals, paints, solvents, pharmaceuticals and pesticides. Hazardous waste can harm people or the environment if left in the wrong place. It must not end up with other waste or be flushed down the drain. It must be left for special collection. The municipality’s recycling center accepts most types of hazardous waste.",
+                "/images/GuideImages/hazardous.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Residual waste",
+                "After hazardous waste and recyclables have been sorted out, what’s left can still be used. Items like diapers, broken plastic toys without batteries, envelopes, bandages, and cotton swabs become fuel in special waste incineration plants, producing both heat and electricity.",
+                "/images/GuideImages/residual_waste.png"
+        ));
+
+
+    }
+
+    private VBox createCard(String title, String description, String imagePath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/GuideCardBluePrint.fxml"));
+            VBox card = loader.load();
+
+            GuideCardController controller = loader.getController();
+            controller.setCardData(title, description, imagePath);
+
+            return card;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new VBox();
+        }
+    }
+
+
 }

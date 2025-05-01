@@ -24,6 +24,20 @@
       <version>${javafx.version}</version>
     </dependency>
 
+    <!-- https://mvnrepository.com/artifact/org.json/json -->
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20250107</version>
+    </dependency>
+
+    <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.13.1</version>
+    </dependency>
+
   <!-- SceneBuilder -->
     <dependency>
   <groupId>org.openjfx</groupId>
@@ -38,12 +52,18 @@
       <artifactId>postgresql</artifactId>
       <version>42.7.5</version>
     </dependency>
+      <dependency>
+          <groupId>org.openjfx</groupId>
+          <artifactId>javafx-web</artifactId>
+          <version>24</version>
+          <scope>compile</scope>
+      </dependency>
   </dependencies>
 
   <build>
     <plugins>
 
-      <!-- Kompilator för Java 17 -->
+      <!-- Kompilator för Java 24 -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
