@@ -14,6 +14,10 @@ public class Main extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("/com/example/MainView.fxml"));
         Scene scene = new Scene(root);
 
+        // css file
+        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+
+
         // Icon
         Image icon = new Image(getClass().getResource("/images/main/logo.png").toExternalForm());
         primaryStage.getIcons().add(icon);

@@ -9,18 +9,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-import com.example.model.Answer;
-import com.example.model.Item;
-import com.example.model.Question;
+import com.example.quiz.model.Answer;
+import com.example.quiz.model.Item;
+import com.example.quiz.model.Question;
 
 
 public final class PortalConnection {
     private static PortalConnection instance;
 
-    static final String DBNAME = "postgres";
+    static final String DBNAME = "quiz";
     static final String DATABASE = "jdbc:postgresql://localhost/" + DBNAME;
-    static final String USERNAME = "postgres";
-    static final String PASSWORD = "postgres";
+    static final String USERNAME = "patrick";
+    static final String PASSWORD = "";
 
     private Connection conn;
 

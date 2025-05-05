@@ -1,4 +1,4 @@
-package com.example.model;
+package com.example.quiz.model;
 
 public interface Visitor {
     void visit(Item item);

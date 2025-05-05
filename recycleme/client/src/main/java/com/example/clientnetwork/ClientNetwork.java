@@ -4,9 +4,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 
-import com.example.model.Answer;
-import com.example.model.ItemList;
-import com.example.model.Question;
+import com.example.quiz.model.Answer;
+import com.example.quiz.model.ItemList;
+import com.example.quiz.model.Question;
 
 public final class ClientNetwork {
 
@@ -68,4 +68,10 @@ public final class ClientNetwork {
         }
         return instance;
     }
+
+    public ClientRunnable getClientRunnable() {
+        return clientRunnable;
+    }
+
+
 }

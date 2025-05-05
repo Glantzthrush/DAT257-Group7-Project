@@ -3,16 +3,19 @@ package com.example.clientnetwork;
 
 import java.io.ObjectInputStream;
 
-import com.example.model.Item;
-import com.example.model.ItemList;
+import com.example.quiz.model.Item;
+import com.example.quiz.model.ItemList;
+import com.example.quiz.ObservableMap;
 
 
 public class ClientRunnable implements Runnable {
 
     private ObjectInputStream ois;
+    private ObservableMap oMap;
 
     public ClientRunnable(ObjectInputStream ois) {
         this.ois = ois;
+        oMap = new ObservableMap();
     }
     
  
@@ -27,9 +30,13 @@ public class ClientRunnable implements Runnable {
                  if (receivedObject instanceof ItemList) {
                        
                     ItemList itemList = (ItemList) receivedObject;
-                       for ( Item item : itemList.getItems()) {
-                          System.out.println(item.toString());
-                          }
+
+                    for ( Item item : itemList.getItems()) {
+                        System.out.println(item.toString());
+                        }
+
+
+                    oMap.notify("itemlist", itemList);
                         
                 }else {
                     System.out.println("Received unkownobject: " + receivedObject);
@@ -40,6 +47,12 @@ public class ClientRunnable implements Runnable {
             e.printStackTrace();
         }
     }
+
+    public ObservableMap getObservableMap(){
+        return oMap;
+    }
+
+    
 
 
 }

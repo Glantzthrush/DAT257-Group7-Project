@@ -19,12 +19,6 @@
 
 
 
-/* For the sorting bins */
-.organicBin:hover {
-    -fx-cursor: hand; 
-}
-
-
 
 /* TitledPane */
 .titled-pane > .title {
@@ -75,3 +69,16 @@
 .nav-item-active:hover {
     -fx-background-color: #e6fae6;
 }
+
+
+
+.tooltip {
+    -fx-background-color: #e8f5e9;
+    -fx-text-fill: #2e7d32;
+    -fx-font-size: 13px;
+    -fx-padding: 10px;
+    -fx-border-color: #66bb6a;
+    -fx-border-width: 1px;
+    -fx-background-radius: 6px;
+}
+
