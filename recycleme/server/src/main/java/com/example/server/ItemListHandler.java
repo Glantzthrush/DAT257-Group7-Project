@@ -3,8 +3,8 @@ package com.example.server;
 import java.util.List;
 
 import com.example.db.PortalConnection;
-import com.example.model.Item;
-import com.example.model.ItemList;
+import com.example.quiz.model.Item;
+import com.example.quiz.model.ItemList;
 
 public class ItemListHandler {
 

@@ -3,11 +3,11 @@ package com.example.server;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 
-import com.example.model.Answer;
-import com.example.model.Item;
-import com.example.model.ItemList;
-import com.example.model.Question;
-import com.example.model.Visitor;
+import com.example.quiz.model.Answer;
+import com.example.quiz.model.Item;
+import com.example.quiz.model.ItemList;
+import com.example.quiz.model.Question;
+import com.example.quiz.model.Visitor;
 
 public class ClientHandler implements Visitor{
     private ObjectOutputStream oos;

@@ -5,8 +5,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 
-import com.example.model.Visitable;
-import com.example.model.Visitor;
+import com.example.quiz.model.Visitable;
+import com.example.quiz.model.Visitor;
 
 public class ServerRunnable implements Runnable{
 
@@ -28,6 +28,8 @@ public class ServerRunnable implements Runnable{
             while (true){ 
              
                 Object receivedObject = ois.readObject();
+
+                System.out.println("receivedObject" + receivedObject);
                 
                 if(receivedObject instanceof Visitable) {
                     ( (Visitable) receivedObject).accept(visitor);

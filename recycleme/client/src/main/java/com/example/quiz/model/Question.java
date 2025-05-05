@@ -1,5 +1,5 @@
 
-package com.example.model;
+package com.example.quiz.model;
 
 import java.io.Serializable;
 
