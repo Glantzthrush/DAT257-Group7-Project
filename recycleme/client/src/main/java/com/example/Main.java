@@ -22,6 +22,7 @@ public class Main extends Application {
         mainScene.getStylesheets().clear();
         mainScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/lightMode.css")).toExternalForm());
 
+
         // Icon
         Image icon = new Image(Objects.requireNonNull(getClass().getResource("/images/main/logo.png")).toExternalForm());
         primaryStage.getIcons().add(icon);
@@ -31,6 +32,7 @@ public class Main extends Application {
         primaryStage.setMinWidth(1200);
         primaryStage.setMinHeight(800);
         primaryStage.show();
+
     }
     public static Scene getMainScene() {
         return mainScene;

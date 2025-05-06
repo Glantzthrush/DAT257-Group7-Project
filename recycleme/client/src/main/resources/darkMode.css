@@ -57,32 +57,6 @@
     -fx-font-size: 18px; /* Font size for the title */
 }
 
-/* Buttons */
-.button {
-    -fx-background-color: #444c56; /* Dark button background */
-    -fx-text-fill: white; /* White text color */
-    -fx-border-color: #555a63; /* Lighter border color */
-    -fx-border-radius: 5px; /* Rounded corners */
-}
-
-.button:hover {
-    -fx-background-color: #555a63; /* Lighter button background on hover */
-}
-
-.button:pressed {
-    -fx-background-color: #666f7b; /* Even lighter background when pressed */
-}
-
-/* Close Button */
-.button-clear {
-    -fx-background-color: transparent; /* Transparent background */
-    -fx-text-fill: white; /* White text color */
-    -fx-border-color: transparent; /* No border */
-}
-
-.button-clear:hover {
-    -fx-background-color: #555a63; /* Hover color */
-}
 
 /* Text and Labels */
 .text {
@@ -137,3 +111,14 @@
     -fx-background-color: #34D399;
 }
 
+.toggle-button {
+    -fx-base: #065f46;
+}
+
+.menu-button {
+    -fx-base: #065f46;
+}
+
+.button {
+    -fx-base: #065f46;
+}
