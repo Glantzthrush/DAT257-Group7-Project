@@ -10,7 +10,7 @@
 /* Background for the main content area */
 .innerStackPaneLighterGreen {
     -fx-background-color: white;
-    -fx-opacity: 0.5; /* Dark background */
+    /*-fx-opacity: 0.5; /* Dark background */
 }
 
 /* Sidebar */

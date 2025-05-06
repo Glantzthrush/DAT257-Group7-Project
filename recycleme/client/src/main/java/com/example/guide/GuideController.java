@@ -9,10 +9,6 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
-//TODO: fix scrollpane so it fits window
-//TODO: fix/remove the gloomy effect (rn VBox has color black to make it more visible)
-//TODO: wrap text doesnt work....
-
 public class GuideController {
     @FXML private VBox VBoxGuideCardsContainer;
     @FXML private Label GuideCardTitle;
