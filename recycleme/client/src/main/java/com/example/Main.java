@@ -8,6 +8,8 @@ import javafx.scene.web.WebView;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 
+import javafx.scene.web.WebEngine;
+
 import java.net.URL;
 import java.util.Objects;
 

@@ -16,11 +16,15 @@
 <body>
 
 <div id="map"></div>
+</body>
+</html>
 <script>
 
     async function getPosition(municipality) {
         const apiUrl = `https://avfallshubben.avfallsverige.se/publicapi/GetAvsListByMunicipalityCode?municipalityCode=${municipality}`;
 
+
+        let list = [];
         try {
             const response = await fetch(apiUrl, {method: 'GET',headers: {
                     'Accept': 'text/json',
@@ -28,24 +32,26 @@
                 }})
             if (!response.ok) throw new Error('No response');
             const data = await response.json();
-
             data.forEach(AVS => {
                 var lat = parseFloat(AVS.lat);
                 var long = parseFloat(AVS.long);
                 var AVS_name = AVS.name;
+                var AVS_address = AVS.streetAddress;
 
                 var pin = L.marker([lat, long], {title: AVS_name}).addTo(map)
-                    .bindPopup(`Kommun: ${AVS_name}`)
+                    .bindPopup(`Name: ${AVS_name}`)
                     .openPopup();
 
+                list.push({Name: AVS_name, Address: AVS_address})
             })
+
+            window.java.receiveData(JSON.stringify(list));
 
 
         } catch (error) {
             console.error('Error in getPosition function:', error);
         }
-        window.java.receiveData(JSON.stringify(json));
-        window.onload = fetchData;
+
     }
 
     var map = L.map('map').setView([57.70716, 11.96679], 12); // Stockholm coords
@@ -69,6 +75,5 @@
 
 
 
+
 </script>
-</body>
-</html>
