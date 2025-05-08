@@ -60,7 +60,7 @@
 
 /* Text and Labels */
 .text {
-    -fx-fill: #c3ceca; /* White text for all text elements */
+    -fx-fill: #c5dbc6; /* White text for all text elements */
 }
 
 /* Inputs like TextFields */
