@@ -43,6 +43,6 @@
       </HBox>
    </children>
    <padding>
-      <Insets left="10.0" />
+      <Insets bottom="10.0" left="10.0" />
    </padding>
 </VBox>
