@@ -1,19 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="pinListItem" prefHeight="50.0" prefWidth="340.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PinListItemController">
+<AnchorPane fx:id="pinListItem" minHeight="50.0" prefHeight="50.0" prefWidth="500.0" style="-fx-background-color: #065f46;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PinListItemController">
    <children>
-      <Label fx:id="pinListItemName" prefHeight="40.0" prefWidth="190.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="5.0">
+      <Label fx:id="pinListItemName" layoutY="5.0" prefHeight="40.0" prefWidth="202.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="5.0">
          <padding>
-            <Insets left="5.0" />
-         </padding></Label>
-      <Label fx:id="pinListAddress" prefWidth="170.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="5.0">
+            <Insets left="5.0" right="2.0" />
+         </padding>
+         <font>
+            <Font size="15.0" />
+         </font></Label>
+      <Label fx:id="pinListAddress" prefHeight="40.0" prefWidth="293.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="206.8" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="5.0">
          <padding>
             <Insets left="5.0" right="5.0" />
          </padding>
+         <font>
+            <Font size="15.0" />
+         </font>
       </Label>
    </children>
 </AnchorPane>

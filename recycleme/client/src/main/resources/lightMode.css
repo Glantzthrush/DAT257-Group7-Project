@@ -127,3 +127,27 @@
     -fx-base: #e6fae6;
 }
 
+.city-item {
+    -fx-background-color: #065f46;
+    -fx-cursor: hand;
+}
+
+.city-item:hover {
+    -fx-background-color: #047857; /* lighter green on hover */
+}
+
+.city-item:pressed {
+    -fx-background-color: #034732; /* darker green on press */
+}
+
+.scroll-pane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.city-item.selected {
+    -fx-background-color: #10b981;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}
+
