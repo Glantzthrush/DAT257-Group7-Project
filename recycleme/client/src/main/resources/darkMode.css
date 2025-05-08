@@ -122,3 +122,58 @@
 .button {
     -fx-base: #065f46;
 }
+.city-item {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.city-item:hover {
+    -fx-background-color: #059669; /* lighter green on hover */
+}
+
+.city-item:pressed {
+    -fx-background-color: #065F46; /* darker green on press */
+}
+
+.scroll-pane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.city-item.selected {
+    -fx-background-color: #065F46;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}
+
+.pin-item {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.pin-item:hover {
+    -fx-background-color: #059669; /* lighter green on hover */
+}
+
+.pin-item:pressed {
+    -fx-background-color: #065F46; /* darker green on press */
+}
+
+.pin-item.selected {
+    -fx-background-color: #065F46;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}
+#FlowPaneCities{
+    -fx-background-color: #022c22;
+}
+#currentPinScrollPane{
+    -fx-background-color: #000000;
+}
+#FlowPanePinList{
+    -fx-background-color: #022c22;
+}
+#NearestPinScrollPane{
+    -fx-background-color: #000000;
+}

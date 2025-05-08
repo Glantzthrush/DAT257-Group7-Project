@@ -128,16 +128,16 @@
 }
 
 .city-item {
-    -fx-background-color: #065f46;
+    -fx-background-color: transparent;
     -fx-cursor: hand;
 }
 
 .city-item:hover {
-    -fx-background-color: #047857; /* lighter green on hover */
+    -fx-background-color: #f2fdf2; /* lighter green on hover */
 }
 
 .city-item:pressed {
-    -fx-background-color: #034732; /* darker green on press */
+    -fx-background-color: #e6fae6; /* darker green on press */
 }
 
 .scroll-pane:focused {
@@ -145,9 +145,28 @@
     -fx-faint-focus-color: transparent;
 }
 .city-item.selected {
-    -fx-background-color: #10b981;
+    -fx-background-color: #e6fae6;
     -fx-border-color: white;
     -fx-border-width: 2;
     -fx-border-radius: 5;
 }
 
+.pin-item {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.pin-item:hover {
+    -fx-background-color: #f2fdf2; /* lighter green on hover */
+}
+
+.pin-item:pressed {
+    -fx-background-color: #e6fae6; /* darker green on press */
+}
+
+.pin-item.selected {
+    -fx-background-color: #e6fae6;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}

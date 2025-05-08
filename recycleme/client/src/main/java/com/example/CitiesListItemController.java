@@ -15,11 +15,9 @@ public class CitiesListItemController {
     @FXML
     private AnchorPane rootPane;
 
-    @FXML
-    private FlowPane pinListPane;
     private static CitiesListItemController selectedItem;
 
- public void selectCity() {
+    public void selectCity() {
         if (selectedItem != null && selectedItem != this) {
             selectedItem.rootPane.getStyleClass().remove("selected");
         }
@@ -29,7 +27,7 @@ public class CitiesListItemController {
         }
         selectedItem = this;
         HomeController homeController = HomeController.getInstance();
-        homeController.selectCity( HomeController.getMap().get(LabelCities.getText().toLowerCase()));
+        homeController.selectCity(HomeController.getMap().get(LabelCities.getText().toLowerCase()));
     }
 
     public void  setCitiesListItem(String name) {

@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.HomeController">
+<AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.HomeController">
    <children>
-      <ScrollPane fitToWidth="true" layoutX="14.0" layoutY="80.0" prefHeight="286.0" prefWidth="350.0" styleClass="scroll-pane:focused" AnchorPane.bottomAnchor="294.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="80.0">
+      <ScrollPane fx:id="currentPinScrollPane" fitToWidth="true" layoutX="14.0" layoutY="80.0" prefHeight="286.0" prefWidth="350.0" styleClass="scroll-pane:focused" AnchorPane.bottomAnchor="294.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="80.0">
          <content>
             <VBox fx:id="FlowPaneCities" prefHeight="280.0" prefWidth="348.0" spacing="5.0" />
          </content>
       </ScrollPane>
-      <AnchorPane fx:id="mapPane" layoutX="370.0" layoutY="13.0" prefHeight="352.0" prefWidth="519.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="13.0" />
+      <AnchorPane fx:id="mapPane" layoutX="370.0" layoutY="13.0" prefHeight="352.0" prefWidth="519.0" AnchorPane.leftAnchor="370.0" AnchorPane.rightAnchor="7.7999999999999545" AnchorPane.topAnchor="13.0" />
       <VBox layoutX="14.0" layoutY="380.0" prefHeight="286.0" prefWidth="870.0" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="366.0">
          <children>
             <HBox prefHeight="33.0" prefWidth="306.0" spacing="5.0">
@@ -55,7 +47,7 @@
                   <Insets bottom="10.0" top="10.0" />
                </padding>
             </HBox>
-            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="274.0" prefWidth="870.0">
+            <ScrollPane fx:id="NearestPinScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="274.0" prefWidth="870.0">
                <content>
                   <VBox fx:id="FlowPanePinList" prefHeight="200.0" prefWidth="777.0" spacing="5.0" />
                </content>
@@ -64,7 +56,7 @@
       </VBox>
       <HBox alignment="CENTER_LEFT" layoutX="14.0" layoutY="14.0" prefHeight="61.0" prefWidth="350.0" spacing="5.0">
          <children>
-            <Label prefHeight="43.0" prefWidth="102.0" text="Current City">
+            <Label prefHeight="43.0" prefWidth="128.0" text="Current City">
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -76,8 +68,15 @@
                   <Insets bottom="10.0" top="10.0" />
                </padding>
             </Label>
-            <TextField fx:id="SearchBarField" prefHeight="44.0" prefWidth="149.0" promptText="Search City" />
-            <Button fx:id="searchBarButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="60.0" text="Button" />
+            <TextField fx:id="searchBarField" onAction="#searchCity" prefHeight="44.0" prefWidth="149.0" promptText="Search City" />
+            <Button fx:id="searchBarButton" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" prefWidth="0.0">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../../images/main/magnifying-glass-16.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
          </children>
       </HBox>
    </children>

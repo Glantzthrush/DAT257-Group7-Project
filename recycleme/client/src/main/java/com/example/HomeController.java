@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.web.WebEngine;
@@ -122,8 +123,13 @@ public class HomeController {
     public void initialize() {
         instance = this;
         loadMap();
-        searchBarButton.setOnAction(e -> buttonTest());
         loadCities();
+        searchBarButton.setOnAction(e -> searchList());
+       searchBarField.setOnKeyPressed(e ->{
+           if(e.getCode() == KeyCode.ENTER) {
+                searchList();
+           }
+       });
     }
     public static HashMap<String,String> getMap() {return map;}
 
@@ -168,11 +174,13 @@ public class HomeController {
         }
     }
 
+    @FXML
     private void searchCity(){
+        System.out.println("search pressed");
         String search =  searchBarField.getText().toLowerCase();
         if(map.containsKey(search)) {
-            String municipality = map.get(search);
-            BridgeAPI.sendData(municipality, webView.getEngine());
+            FlowPanePinList.getChildren().clear();
+            FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem("search"));
             updateNearestPins();
         } else {
             System.out.println("No such city");
@@ -180,11 +188,24 @@ public class HomeController {
     }
 
 
-    private void buttonTest(){
-        BridgeAPI.sendData("1480", webView.getEngine());
-        updateNearestPins();
-        System.out.println("Button was presesd");
+    @FXML
+    private void searchList(){
+        String search =  searchBarField.getText().toLowerCase();
+        FlowPanePinList.getChildren().clear();
+        FlowPaneCities.getChildren().clear();
+        Set<String> keys = map.keySet();
+        for (String key : keys){
+            if (key.contains(search)) {
+                FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem(key));
+            }
+        }
+        if (FlowPaneCities.getChildren().isEmpty() && FlowPanePinList.getChildren().isEmpty()) {
+            FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem("No such municipality"));
+        }
     }
+
+
+
 
     public void selectCity(String municipality) {
             BridgeAPI.sendData(municipality, webView.getEngine());

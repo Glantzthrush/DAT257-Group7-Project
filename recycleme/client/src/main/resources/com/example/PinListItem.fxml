@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="pinListItem" minHeight="50.0" prefHeight="50.0" prefWidth="500.0" style="-fx-background-color: #065f46;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PinListItemController">
+<AnchorPane fx:id="pinListItem" minHeight="50.0" onMouseClicked="#SelectListItem" prefHeight="50.0" prefWidth="500.0" styleClass="pin-item" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PinListItemController">
    <children>
       <Label fx:id="pinListItemName" layoutY="5.0" prefHeight="40.0" prefWidth="202.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="5.0">
          <padding>

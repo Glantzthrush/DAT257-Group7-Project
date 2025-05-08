@@ -19,13 +19,14 @@ public class BridgeAPI extends AVS{
 
 
     public void receiveData(String data) {
-
+            System.out.println("Received data: " + data);
             Type listType = new TypeToken<List<AVS>>() {}.getType();
             List<AVS> received  = gson.fromJson(data, listType);
-            //System.out.println("Received data: " + data);
             listPins.clear();
             listPins.addAll(received);
-            //System.out.println("print list" + listPins)
+
+            System.out.println("print list" + listPins);
+
             Platform.runLater(() -> {
                 HomeController controller = HomeController.getInstance();
                     controller.updateNearestPins();
@@ -39,7 +40,7 @@ public class BridgeAPI extends AVS{
 
     public static void sendData(String municipality, WebEngine webEngine) {
         if (webEngine.getDocument() != null){
-            webEngine.executeScript("getPosition(" + municipality + ")");
+            webEngine.executeScript("getPosition('" + municipality + "')");
             System.out.println("Sent municipality code: " + municipality);
             }else {
                 System.out.println("webEngine is NULL");
