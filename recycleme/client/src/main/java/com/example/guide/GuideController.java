@@ -37,37 +37,40 @@ public class GuideController {
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Pant",
-                "In this category, you recycle plastic bottles and aluminium cans that have a pant text displayed. These bottles are either recycled back to a new bottle/can, or made into items like zip ties or plastic pallets.",
+                "In this category, you recycle plastic bottles and aluminium cans that have a pant text displayed. These bottles are either recycled back to a new bottle/can, or made into items like zip ties or plastic pallets. You can find Pant deposit machines in most grocery stores, but also at many of the country's recycling centers.",
                 "/images/GuideImages/pant.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Food Waste",
-                "Recycle all types of food, like spoiled food and food scraps. The energy converted from recycling food is used to create heat or car fuel. It can also be used to create nourishment for growing more food.",
+                "Recycle all types of food, like spoiled food and food scraps. The energy converted from recycling food is used to create heat or car fuel. It can also be used to create nourishment for growing more food. Make sure that no plastic packaging or other foreign materials are included in the food waste.",
                 "/images/GuideImages/food_waste.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Garden Waste",
-                "More or less, anything regarding biomaterial originating from your garden can be recycled in this category. This includes sticks, twigs, branches, dirt, etc. One important note is to not recycle invasive species as this puts a risk of spreading the species even further in the environment. For the invasive species, these can be recycled as combustible waste, i.e waste that is safe to burn.",
+                "More or less, anything regarding biomaterial originating from your garden can be recycled in this category. This includes sticks, twigs, branches, dirt, etc. One important note is to not recycle invasive species as this puts a risk of spreading the species even further in the environment. For the invasive species, these can be recycled as combustible waste, i.e waste that is safe to burn. \n" +
+                        "Branches, twigs and other plant parts that come from your garden or balcony can be composted at home.",
                 "/images/GuideImages/garden_waste.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Fabrics",
-                "In this category you can recycle any and all fabrics as long as they do not contain any harmful materials. The fabrics themselves need to be dry and clean before recycling. In some areas the fabrics are supposed to be contained in plastic bags when recycled. If the fabrics are contaminated, they are to be recycled as hazardous waste instead. The recycled fabrics are either reused, i.e perfectly good clothing can be reused, the fabrics are recycled to fractions (extracting the color or material), used as e.g isolations, or incinerated for energy.",
+                "From January 1, 2025, you may no longer throw away, for example, clothes or curtains and other interior textiles in the regular trash. \n" +
+                        "Textile waste should instead be left in special places intended for this purpose. You can recycle any and all fabrics as long as they do not contain any harmful materials. The fabrics themselves need to be dry and clean before recycling. In some areas the fabrics are supposed to be contained in plastic bags when recycled. If the fabrics are contaminated, they are to be recycled as hazardous waste instead. The recycled fabrics are either reused, i.e perfectly good clothing can be reused, the fabrics are recycled to fractions (extracting the color or material), used as e.g isolations, or incinerated for energy.",
                 "/images/GuideImages/fabrics.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Salvage",
-                "This category is all about reuse. Second-hand stores and similar can use the items inside and resell to others. The rule for this category is mostly to ask yourself; “Can this still be used by somebody else”.  If the answer is a resounding yes, then it should go in the salvage category.",
+                "This category is all about reuse. The rule for this category is mostly to ask yourself; “Can this still be used by somebody else”.  If the answer is a resounding yes, then it should go in the salvage category. Second-hand shops and charities accept used items if they are still usable. In many places, there are collection points at recycling stations or recycling centers.",
                 "/images/GuideImages/salvage.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
-                "Solid waste",
-                "This category involves waste that is “bulky”. Examples of solid waste could be; broken furniture, bathtubs,  tools without battery or cables, metal items such as frying pans. Before recycling an item as solid waste, think if it can be recycled as any of the other categories first. The waste in this category is later recycled by workers as best as possible, and the leftovers are stationed at a landfill.",
+                "Bulky waste",
+                "Examples of bulky waste could be; broken furniture, bathtubs, tools without battery or cables, metal items such as frying pans or other cumbersome items. Before recycling an item as bulky waste, think if it can be recycled as any of the other categories first. The waste in this category is later recycled by workers as best as possible, and the leftovers are stationed at a landfill.",
                 "/images/GuideImages/solid_waste.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Paper packaging",
-                "Examples of paper packaging include pasta and cereal packages, milk and juice packaging, sugar and flour bags, paper carrier bags, cardboard packaging from TV, stereos and furniture, wrapping paper and more. Leave your paper packaging at a recycling station so that new paper packaging can be made.",
+                "Examples of paper packaging include pasta and cereal packages, milk and juice packaging, sugar and flour bags, paper carrier bags, cardboard packaging from TV, stereos and furniture, wrapping paper and more. Leave your paper packaging at a recycling station so that new paper packaging can be made. Plastic caps from beverage packaging are one of the most common causes of littering. From July 2024, new EU legislation will be introduced that requires all caps to be attached to beverage packaging up to three liters.\n" +
+                        "This means that as a consumer, you can leave the plastic cap, if it is difficult to remove, on the paper packaging when it is sent for recycling. However, if the cap is easy to remove, it should be sorted separately.",
                 "/images/GuideImages/paper_packaging.png"
         ));
         VBoxGuideCardsContainer.getChildren().add(createCard(
