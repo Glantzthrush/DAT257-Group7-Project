@@ -17,10 +17,10 @@ import com.example.quiz.model.Question;
 public final class PortalConnection {
     private static PortalConnection instance;
 
-    static final String DBNAME = "quiz";
+    static final String DBNAME = "postgres";
     static final String DATABASE = "jdbc:postgresql://localhost/" + DBNAME;
-    static final String USERNAME = "patrick";
-    static final String PASSWORD = "";
+    static final String USERNAME = "postgres";
+    static final String PASSWORD = "postgres";
 
     private Connection conn;
 

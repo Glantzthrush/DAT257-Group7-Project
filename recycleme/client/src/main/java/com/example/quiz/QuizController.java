@@ -1,5 +1,12 @@
 package com.example.quiz;
 
+import java.io.ByteArrayInputStream;
+
+import com.example.MainController;
+import com.example.clientnetwork.ClientNetwork;
+import com.example.quiz.model.ItemList;
+import com.example.quiz.model.QuizModel;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.PauseTransition;
@@ -10,23 +17,18 @@ import javafx.fxml.FXML;
 import javafx.geometry.BoundingBox;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.text.Text;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
-import javafx.util.Duration;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
-import java.io.ByteArrayInputStream;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tooltip;
 import javafx.scene.effect.DropShadow;
-
-import com.example.quiz.model.QuizModel;
-import com.example.quiz.model.ItemList;
-import com.example.clientnetwork.ClientNetwork;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
+import javafx.util.Duration;
 
 
 public class QuizController implements Observer {
@@ -49,6 +51,7 @@ public class QuizController implements Observer {
     private Tooltip activeTooltip = null;
     private Tooltip itemTip = new Tooltip();
     private boolean binClickable;
+    private MainController mainController;
 
     
     public void initialize() {
@@ -92,7 +95,9 @@ public class QuizController implements Observer {
                 shrink.setToX(1.0);
                 shrink.setToY(1.0);
                 shrink.play();
-                activeTooltip.hide();
+                if (activeTooltip != null) {
+                    activeTooltip.hide();
+                }
             });
         
             bin.setOnMouseClicked(e -> {
@@ -178,6 +183,13 @@ public class QuizController implements Observer {
                         if(model.submitAnswer(bin.getBinType())) {
                             correctDropAnimation(bin);
                         }
+
+
+                        if(model.getItemNumber() == model.getTotalItems()){
+                            mainController.showQuizStartPage(model.getScore());
+                            return;
+                        }
+                
                         // Ladda nästa item
                         Image next = new Image(new ByteArrayInputStream(model.getCurrentWasteItem().getImage()));
 
@@ -280,7 +292,7 @@ public class QuizController implements Observer {
     
         TrashBin nearest = null;
         double bestDist = Double.MAX_VALUE;
-        double binInset = 30.0; // din tidigare inset för tunnorna
+        double binInset = 30.0; 
     
         // 2) Loop genom bins och kolla mot den krympta mittpunkten
         for (Node n : binsPane.getChildren()) {
@@ -358,6 +370,8 @@ public class QuizController implements Observer {
         pause.setOnFinished(event -> bin.setEffect(null)); // Ta bort glow efteråt
         pause.play(); 
     }
-    
+    public void setMainController(MainController mainController) {
+        this.mainController = mainController;
+    }
 
 }

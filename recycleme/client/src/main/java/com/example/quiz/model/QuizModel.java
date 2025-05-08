@@ -1,6 +1,7 @@
 package com.example.quiz.model;
 
 import java.util.List;
+
 import com.example.quiz.BinType;
 
 public class QuizModel {
@@ -10,7 +11,6 @@ public class QuizModel {
     private int currentIndex = 0;
 
 
-    //Konstruktorn. Instansen skapas med en lista av avfall
     public QuizModel(List<Item> wasteItems) {
         this.wasteItems = wasteItems;
         
@@ -69,15 +69,6 @@ public class QuizModel {
         this.score++;
     }
 
-    // Granskar svaret 
-    /* 
-    public void submitAnswer(BinType selectedBin) {
-        Item current = getCurrentWasteItem();
-        if (current.getBin().equalsIgnoreCase(selectedBin.name())) {
-            increaseScore();
-        }
-        increaseIndex();
-    }*/
 
     /**
  * Kollar svaret, uppdaterar score/index och returnerar true om rätt.
