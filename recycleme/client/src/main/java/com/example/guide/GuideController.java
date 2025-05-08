@@ -23,6 +23,19 @@ public class GuideController {
 
     public void initialize() {
         VBoxGuideCardsContainer.getChildren().add(createCard(
+                "Earth Overshoot Day",
+                "Earth Overshoot Day marks the date when humanity’s demand for ecological resources and services in a given year exceeds what Earth can regenerate in that year. We maintain this deficit by liquidating stocks of ecological resources and accumulating waste, primarily carbon dioxide in the atmosphere.\n" +
+                        "\n" +
+                        "Every year, the date for Earth Overshoot Day is announced on June 5 (World Environment Day). This timing, just a couple of months before the event, ensures it reflects the most up-to-date data.\n" +
+                        "\n" +
+                        "To determine the date of Earth Overshoot Day for each year, Global Footprint Network calculates the number of days of that year that Earth’s biocapacity suffices to provide for humanity’s Ecological Footprint. The remainder of the year corresponds to global overshoot. Earth Overshoot Day is computed by dividing the planet’s biocapacity (the amount of ecological resources Earth is able to generate that year), by humanity’s Ecological Footprint (humanity’s demand for that year), and multiplying by the number of days in a year.\n" +
+                        "\n" +
+                        "Recycling and refurbishment are circular approaches that reduce our demand for virgin materials. This is achieved by processing goods at the end of their life into re-useable components or extending their useful lifetime.\n" +
+                        "\n" +
+                        "~overshoot.footprintnetwork.org",
+                "/images/GuideImages/earth.png"
+        ));
+        VBoxGuideCardsContainer.getChildren().add(createCard(
                 "Pant",
                 "In this category, you recycle plastic bottles and aluminium cans that have a pant text displayed. These bottles are either recycled back to a new bottle/can, or made into items like zip ties or plastic pallets.",
                 "/images/GuideImages/pant.png"
