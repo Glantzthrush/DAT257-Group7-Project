@@ -61,7 +61,7 @@
 
 /* Text and Labels */
 .text {
-    -fx-fill: #c3ceca; /* White text for all text elements */
+    -fx-fill: #445744; /* White text for all text elements 363636*/
 }
 
 /* Inputs like TextFields */
@@ -126,3 +126,4 @@
 .button {
     -fx-base: #e6fae6;
 }
+
