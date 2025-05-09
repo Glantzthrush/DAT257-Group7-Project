@@ -171,7 +171,7 @@
 #currentPinScrollPane{
     -fx-background-color: #000000;
 }
-#FlowPanePinList{
+#VboxNearestPinList{
     -fx-background-color: #022c22;
 }
 #NearestPinScrollPane{

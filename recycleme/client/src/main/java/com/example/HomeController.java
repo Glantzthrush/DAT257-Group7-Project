@@ -2,18 +2,16 @@ package com.example;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import netscape.javascript.JSObject;
 
 import javafx.scene.layout.VBox;
-import java.io.IOException;
+
 import java.net.URL;
 import java.util.*;
 
@@ -22,18 +20,19 @@ public class HomeController {
     private static HomeController instance;
     private static final PinListItemController pinlistitemcontroller = new PinListItemController();
     private final CitiesListItemController citiesListItemController = new CitiesListItemController();
+    private static final BridgeAPI bridgeAPI = BridgeAPI.getInstance();
     @FXML
     private AnchorPane mapPane ;
     @FXML
-    private  VBox FlowPanePinList;
+    private  VBox vBoxNearestPinList;
     @FXML
     private Button searchBarButton;
     @FXML
     private TextField searchBarField;
     @FXML
-    private VBox FlowPaneCities;
+    private VBox vBoxCitiesList;
 
-    private static WebView webView;
+    private static WebView webView = new WebView();
     private static final HashMap<String,String> map = new HashMap<>(){{
         put("göteborg", "1480");
         put("stockholm", "0180");
@@ -135,25 +134,29 @@ public class HomeController {
 
     private void loadCities(){
         Set<String> keys = map.keySet();
-        for (String key : keys ) {
-                FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem(key));
+
+        List<String> sortedKeys = new ArrayList<>(keys);
+        Collections.sort(sortedKeys);
+
+        for (String key : sortedKeys ) {
+                vBoxCitiesList.getChildren().add(citiesListItemController.createCitiesListItem(key));
         }
     }
 
  private void loadMap() {
-        webView = new WebView();
+        //webView = new WebView();
         WebEngine webEngine = webView.getEngine();
      Platform.runLater(() -> {
          URL mapURL = getClass().getResource("/HTMLfile.html");
          if (mapURL != null) {
-             webView.getEngine().load(mapURL.toExternalForm());
+             webEngine.load(mapURL.toExternalForm());
          } else {
-             webView.getEngine().loadContent("<h1>Map not found</h1>");
+             webEngine.loadContent("<h1>Map not found</h1>");
          }
          webEngine.documentProperty().addListener((obs, oldDoc, newDoc) -> {
              if (newDoc != null) {
                  JSObject window = (JSObject) webEngine.executeScript("window");
-                 window.setMember("java", new BridgeAPI());
+                 window.setMember("java",bridgeAPI);
              }
             });
 
@@ -168,19 +171,22 @@ public class HomeController {
     }
 
     public  void updateNearestPins() {
-        List<AVS> pins = BridgeAPI.getAVSList();
+        vBoxNearestPinList.getChildren().clear();
+        //System.out.println("update nearest pins");
+        List<AVS> pins = bridgeAPI.getAVSList();
+        //System.out.println("pins: " + pins);
         for (AVS i : pins){
-            FlowPanePinList.getChildren().add(pinlistitemcontroller.createPinListItem(i.getName(), i.getAddress()));
+            vBoxNearestPinList.getChildren().add(pinlistitemcontroller.createPinListItem(i.getName(), i.getAddress()));
         }
     }
 
     @FXML
     private void searchCity(){
-        System.out.println("search pressed");
+        //System.out.println("search pressed");
         String search =  searchBarField.getText().toLowerCase();
         if(map.containsKey(search)) {
-            FlowPanePinList.getChildren().clear();
-            FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem("search"));
+            vBoxNearestPinList.getChildren().clear();
+            vBoxCitiesList.getChildren().add(citiesListItemController.createCitiesListItem("search"));
             updateNearestPins();
         } else {
             System.out.println("No such city");
@@ -191,16 +197,16 @@ public class HomeController {
     @FXML
     private void searchList(){
         String search =  searchBarField.getText().toLowerCase();
-        FlowPanePinList.getChildren().clear();
-        FlowPaneCities.getChildren().clear();
+        vBoxNearestPinList.getChildren().clear();
+        vBoxCitiesList.getChildren().clear();
         Set<String> keys = map.keySet();
         for (String key : keys){
             if (key.contains(search)) {
-                FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem(key));
+                vBoxCitiesList.getChildren().add(citiesListItemController.createCitiesListItem(key));
             }
         }
-        if (FlowPaneCities.getChildren().isEmpty() && FlowPanePinList.getChildren().isEmpty()) {
-            FlowPaneCities.getChildren().add(citiesListItemController.createCitiesListItem("No such municipality"));
+        if (vBoxCitiesList.getChildren().isEmpty() && vBoxNearestPinList.getChildren().isEmpty()) {
+            vBoxCitiesList.getChildren().add(citiesListItemController.createCitiesListItem("No such municipality"));
         }
     }
 
@@ -208,7 +214,8 @@ public class HomeController {
 
 
     public void selectCity(String municipality) {
-            BridgeAPI.sendData(municipality, webView.getEngine());
+            bridgeAPI.sendData(municipality, webView.getEngine());
+            webView.getEngine().executeScript("map.setZoom(9);");
             updateNearestPins();
     }
 

@@ -9,7 +9,7 @@
    <children>
       <ScrollPane fx:id="currentPinScrollPane" fitToWidth="true" layoutX="14.0" layoutY="80.0" prefHeight="286.0" prefWidth="350.0" styleClass="scroll-pane:focused" AnchorPane.bottomAnchor="294.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="80.0">
          <content>
-            <VBox fx:id="FlowPaneCities" prefHeight="280.0" prefWidth="348.0" spacing="5.0" />
+            <VBox fx:id="vBoxCitiesList" prefHeight="50.0" prefWidth="348.0" spacing="5.0" />
          </content>
       </ScrollPane>
       <AnchorPane fx:id="mapPane" layoutX="370.0" layoutY="13.0" prefHeight="352.0" prefWidth="519.0" AnchorPane.leftAnchor="370.0" AnchorPane.rightAnchor="7.7999999999999545" AnchorPane.topAnchor="13.0" />
@@ -49,7 +49,7 @@
             </HBox>
             <ScrollPane fx:id="NearestPinScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="274.0" prefWidth="870.0">
                <content>
-                  <VBox fx:id="FlowPanePinList" prefHeight="200.0" prefWidth="777.0" spacing="5.0" />
+                  <VBox fx:id="vBoxNearestPinList" prefHeight="200.0" prefWidth="777.0" spacing="5.0" />
                </content>
             </ScrollPane>
          </children>

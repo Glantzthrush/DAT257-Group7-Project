@@ -13,19 +13,29 @@ import java.util.List;
 
 public class BridgeAPI extends AVS{
 
-    private static final List<AVS> listPins = new ArrayList<>();
+    private final List<AVS> listPins = new ArrayList<>();
     private final Gson gson = new Gson();
+
+    private BridgeAPI(){
+        // Private constructor to prevent instantiation
+    }
+
+    private static BridgeAPI  instance;
+
+    public static BridgeAPI getInstance() {
+        if (instance == null) {
+            instance = new BridgeAPI();
+        }
+        return instance;
+    }
 
 
 
     public void receiveData(String data) {
-            System.out.println("Received data: " + data);
             Type listType = new TypeToken<List<AVS>>() {}.getType();
             List<AVS> received  = gson.fromJson(data, listType);
             listPins.clear();
             listPins.addAll(received);
-
-            System.out.println("print list" + listPins);
 
             Platform.runLater(() -> {
                 HomeController controller = HomeController.getInstance();
@@ -33,21 +43,27 @@ public class BridgeAPI extends AVS{
             });
         }
 
-    public static List<AVS> getAVSList(){
+    public List<AVS> getAVSList(){
             return listPins;
         }
 
 
-    public static void sendData(String municipality, WebEngine webEngine) {
-        if (webEngine.getDocument() != null){
+    public void sendData(String municipality, WebEngine webEngine) {
+        if (webEngine.getDocument() != null) {
             webEngine.executeScript("getPosition('" + municipality + "')");
-            System.out.println("Sent municipality code: " + municipality);
-            }else {
-                System.out.println("webEngine is NULL");
-                }
+            //System.out.println("Sent municipality code: " + municipality);
+        } else {
+            System.out.println("webEngine is NULL");
         }
+    }
 
-
+    public void selectPin(AVS pin, WebEngine webEngine) {
+        if (webEngine.getDocument() != null) {
+            webEngine.executeScript("jumpToMarker('" + pin.getName() + "')");
+        } else {
+            System.out.println("webEngine is NULL");
+        }
+    }
 
 
 }
