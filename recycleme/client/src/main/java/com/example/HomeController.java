@@ -170,6 +170,11 @@ public class HomeController {
      });
     }
 
+    public WebEngine getWebEngine() {
+        return webView.getEngine();
+    }
+
+
     public  void updateNearestPins() {
         vBoxNearestPinList.getChildren().clear();
         //System.out.println("update nearest pins");
