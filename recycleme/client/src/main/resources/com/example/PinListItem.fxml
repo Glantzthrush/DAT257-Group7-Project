@@ -5,16 +5,16 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="pinListItem" minHeight="50.0" onMouseClicked="#SelectListItem" prefHeight="50.0" prefWidth="500.0" styleClass="pin-item" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PinListItemController">
+<AnchorPane fx:id="pinListItem" minHeight="50.0" onMouseClicked="#SelectListItem" prefHeight="50.0" prefWidth="600.0" styleClass="pin-item" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PinListItemController">
    <children>
-      <Label fx:id="pinListItemName" layoutY="5.0" prefHeight="40.0" prefWidth="202.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="5.0">
+      <Label fx:id="pinListItemName" layoutY="5.0" prefHeight="40.0" prefWidth="338.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="5.0">
          <padding>
             <Insets left="5.0" right="2.0" />
          </padding>
          <font>
             <Font size="15.0" />
          </font></Label>
-      <Label fx:id="pinListAddress" prefHeight="40.0" prefWidth="293.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="206.8" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="5.0">
+      <Label fx:id="pinListAddress" layoutX="346.0" prefHeight="40.0" prefWidth="254.0" text="Label" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="346.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="5.0">
          <padding>
             <Insets left="5.0" right="5.0" />
          </padding>
