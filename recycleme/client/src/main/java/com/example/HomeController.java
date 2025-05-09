@@ -215,7 +215,7 @@ public class HomeController {
 
     public void selectCity(String municipality) {
             bridgeAPI.sendData(municipality, webView.getEngine());
-            webView.getEngine().executeScript("map.setZoom(9);");
+
             updateNearestPins();
     }
 
