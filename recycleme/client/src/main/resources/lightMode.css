@@ -170,3 +170,9 @@
     -fx-border-width: 2;
     -fx-border-radius: 5;
 }
+.search-field {
+    -fx-background-color: #e6fae6;
+    -fx-text-fill: black;
+    -fx-border-color: #c0dec0;
+    -fx-border-radius: 5;
+}

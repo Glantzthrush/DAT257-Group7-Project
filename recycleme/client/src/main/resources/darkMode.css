@@ -177,3 +177,9 @@
 #NearestPinScrollPane{
     -fx-background-color: #000000;
 }
+.search-field {
+    -fx-background-color: black;
+    -fx-text-fill: white;
+    -fx-border-color: #c0dec0;
+    -fx-border-radius: 5;
+}

@@ -68,7 +68,7 @@
                   <Insets bottom="10.0" top="10.0" />
                </padding>
             </Label>
-            <TextField fx:id="searchBarField" onAction="#searchCity" prefHeight="44.0" prefWidth="149.0" promptText="Search City" />
+            <TextField fx:id="searchBarField" onAction="#searchCity" prefHeight="44.0" prefWidth="149.0" promptText="Search City" styleClass="search-field" />
             <Button fx:id="searchBarButton" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" prefWidth="0.0">
                <graphic>
                   <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true">
