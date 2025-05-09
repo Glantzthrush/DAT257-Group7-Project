@@ -14,10 +14,10 @@ public class PinListItemController  {
     private Label pinListItemName;
     @FXML
     private Label pinListAddress;
-
     @FXML
-    private FlowPane pinListPane;
+    private AnchorPane pinListItem;
 
+    private static PinListItemController selectedItem;
 
 
     public void  setPinListItem(String name, String address) {
@@ -39,7 +39,19 @@ public class PinListItemController  {
             return new AnchorPane();
         }
     }
+    @FXML
+    private void SelectListItem(){
+        if (selectedItem != null && selectedItem != this) {
+            selectedItem.pinListItem.getStyleClass().remove("selected");
+        }
 
+        if (!pinListItem.getStyleClass().contains("selected")) {
+            pinListItem.getStyleClass().add("selected");
+        }
+        selectedItem = this;
+        BridgeAPI bridgeAPI = BridgeAPI.getInstance();
+        bridgeAPI.selectPin(selectedItem.pinListItemName.getText(), HomeController.getInstance().getWebEngine());
+    }
 
 
 }

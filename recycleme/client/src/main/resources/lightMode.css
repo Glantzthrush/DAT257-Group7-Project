@@ -10,7 +10,7 @@
 /* Background for the main content area */
 .innerStackPaneLighterGreen {
     -fx-background-color: white;
-    -fx-opacity: 0.5; /* Dark background */
+    /*-fx-opacity: 0.5; /* Dark background */
 }
 
 /* Sidebar */
@@ -58,36 +58,10 @@
     -fx-font-size: 18px; /* Font size for the title */
 }
 
-/* Buttons */
-.button {
-    -fx-background-color: #444c56; /* Dark button background */
-    -fx-text-fill: white; /* White text color */
-    -fx-border-color: #555a63; /* Lighter border color */
-    -fx-border-radius: 5px; /* Rounded corners */
-}
-
-.button:hover {
-    -fx-background-color: #555a63; /* Lighter button background on hover */
-}
-
-.button:pressed {
-    -fx-background-color: #666f7b; /* Even lighter background when pressed */
-}
-
-/* Close Button */
-.button-clear {
-    -fx-background-color: transparent; /* Transparent background */
-    -fx-text-fill: white; /* White text color */
-    -fx-border-color: transparent; /* No border */
-}
-
-.button-clear:hover {
-    -fx-background-color: #555a63; /* Hover color */
-}
 
 /* Text and Labels */
 .text {
-    -fx-fill: #c3ceca; /* White text for all text elements */
+    -fx-fill: #445744; /* White text for all text elements 363636*/
 }
 
 /* Inputs like TextFields */
@@ -141,3 +115,64 @@
     -fx-background-color: #d4fdd4;
 }
 
+.toggle-button {
+    -fx-base: #e6fae6;
+}
+
+.menu-button {
+    -fx-base: #e6fae6;
+}
+
+.button {
+    -fx-base: #e6fae6;
+}
+
+.city-item {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.city-item:hover {
+    -fx-background-color: #f2fdf2; /* lighter green on hover */
+}
+
+.city-item:pressed {
+    -fx-background-color: #e6fae6; /* darker green on press */
+}
+
+.scroll-pane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.city-item.selected {
+    -fx-background-color: #e6fae6;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}
+
+.pin-item {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.pin-item:hover {
+    -fx-background-color: #f2fdf2; /* lighter green on hover */
+}
+
+.pin-item:pressed {
+    -fx-background-color: #e6fae6; /* darker green on press */
+}
+
+.pin-item.selected {
+    -fx-background-color: #e6fae6;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+}
+.search-field {
+    -fx-background-color: #e6fae6;
+    -fx-text-fill: black;
+    -fx-border-color: #c0dec0;
+    -fx-border-radius: 5;
+}

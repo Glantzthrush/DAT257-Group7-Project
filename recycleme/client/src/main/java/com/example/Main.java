@@ -38,6 +38,7 @@ public class Main extends Application {
         primaryStage.setMinWidth(1200);
         primaryStage.setMinHeight(800);
         primaryStage.show();
+
     }
     public static Scene getMainScene() {
         return mainScene;

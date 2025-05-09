@@ -10,6 +10,6 @@ public class AVS{
 
     @Override
     public String toString() {
-        return "AVS{name='" + Name + "', address='" + Address + "'}";
+        return "AVS{Name='" + Name + "', Address='" + Address + "'}";
     }
 }

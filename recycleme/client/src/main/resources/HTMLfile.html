@@ -20,8 +20,13 @@
 </html>
 <script>
 
+
+    let markermap = {}
+
     async function getPosition(municipality) {
         const apiUrl = `https://avfallshubben.avfallsverige.se/publicapi/GetAvsListByMunicipalityCode?municipalityCode=${municipality}`;
+        // remove pins here
+         markers.clearLayers();
 
 
         let list = [];
@@ -38,13 +43,16 @@
                 var AVS_name = AVS.name;
                 var AVS_address = AVS.streetAddress;
 
-                var pin = L.marker([lat, long], {title: AVS_name}).addTo(map)
-                    .bindPopup(`Name: ${AVS_name}`)
+                const pin = L.marker([lat, long], { title: AVS_name })
+                    .addTo(markers)
+                //var pin = L.marker([lat, long], {title: AVS_name}).addTo(map)
+                    .bindPopup(`Name: ${AVS_name}<br>Address: ${AVS_address}`)
                     .openPopup();
 
                 list.push({Name: AVS_name, Address: AVS_address})
+                markermap[AVS_name] = pin;
             })
-
+            //console.log(JSON.stringify(list));
             window.java.receiveData(JSON.stringify(list));
 
 
@@ -54,26 +62,30 @@
 
     }
 
-    var map = L.map('map').setView([57.70716, 11.96679], 12); // Stockholm coords
 
+        async function jumpToMarker(name){
+            if (markermap[name]) {
+                map.setView(markermap[name].getLatLng(), 15);
+                markermap[name].openPopup();
+            } else {
+                console.error('Marker not found:', name);
+            }
+
+        }
+
+
+
+
+
+
+    var map = L.map('map').setView([57.70716, 11.96679], 12); // Stockholm coords
+    var markers = L.layerGroup().addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
     // Adds a search-function
     L.Control.geocoder().addTo(map);
-
-
-    var municipality = 1490;
-
-    getPosition(municipality);
-
-    // Example marker (waste site)
-    var waste = L.marker([57.70716, 11.96679],{title: "waste"}).addTo(map)
-        .bindPopup('Example Waste Management Area')
-        .openPopup()
-
-
 
 
 </script>
