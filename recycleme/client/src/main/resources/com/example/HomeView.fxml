@@ -42,7 +42,7 @@
             </ScrollPane>
          </children>
       </VBox>
-      <HBox alignment="CENTER_LEFT" layoutX="17.0" layoutY="16.0" prefHeight="37.0" prefWidth="350.0" spacing="5.0">
+      <HBox alignment="CENTER_LEFT" layoutX="17.0" layoutY="16.0" prefHeight="37.0" prefWidth="350.0" spacing="5.0" AnchorPane.leftAnchor="14.0">
          <children>
             <ImageView fitHeight="17.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                <image>
