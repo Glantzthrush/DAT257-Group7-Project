@@ -165,13 +165,13 @@
     -fx-border-width: 2;
     -fx-border-radius: 5;
 }
-#FlowPaneCities{
+#vBoxCitiesList{
     -fx-background-color: #022c22;
 }
 #currentPinScrollPane{
     -fx-background-color: #000000;
 }
-#VboxNearestPinList{
+#vBoxNearestPinList{
     -fx-background-color: #022c22;
 }
 #NearestPinScrollPane{
