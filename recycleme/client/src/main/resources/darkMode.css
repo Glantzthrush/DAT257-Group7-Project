@@ -136,8 +136,8 @@
 }
 
 .scroll-pane:focused {
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
+    -fx-focus-color: #022c22;
+    -fx-faint-focus-color: #022c22;
 }
 .city-item.selected {
     -fx-background-color: #065F46;
@@ -170,6 +170,10 @@
 }
 #currentPinScrollPane{
     -fx-background-color: #000000;
+}
+
+#currentPinScrollPane .viewport {
+    -fx-background-color: #022c22; /* Inner white area */
 }
 #vBoxNearestPinList{
     -fx-background-color: #022c22;

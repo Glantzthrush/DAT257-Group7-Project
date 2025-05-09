@@ -14,7 +14,7 @@
 
 <AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.HomeController">
    <children>
-      <ScrollPane fx:id="currentPinScrollPane" fitToWidth="true" layoutX="14.0" layoutY="54.0" prefHeight="323.0" prefWidth="350.0" styleClass="scroll-pane:focused" AnchorPane.bottomAnchor="283.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="54.0">
+      <ScrollPane fx:id="currentPinScrollPane" fitToWidth="true" layoutX="14.0" layoutY="54.0" prefHeight="323.0" prefWidth="350.0" AnchorPane.bottomAnchor="283.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="54.0">
          <content>
             <VBox fx:id="vBoxCitiesList" prefHeight="50.0" prefWidth="348.0" spacing="5.0" />
          </content>
