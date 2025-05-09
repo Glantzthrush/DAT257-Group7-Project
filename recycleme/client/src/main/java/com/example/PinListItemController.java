@@ -49,8 +49,8 @@ public class PinListItemController  {
             pinListItem.getStyleClass().add("selected");
         }
         selectedItem = this;
-        //HomeController homeController = HomeController.getInstance();
-        //homeController.selectCity(HomeController.getMap().get(LabelCities.getText().toLowerCase()));
+        BridgeAPI bridgeAPI = BridgeAPI.getInstance();
+        bridgeAPI.selectPin(selectedItem.pinListItemName.getText(), HomeController.getInstance().getWebEngine());
     }
 
 

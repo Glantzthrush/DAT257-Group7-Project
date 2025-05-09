@@ -57,9 +57,9 @@ public class BridgeAPI extends AVS{
         }
     }
 
-    public void selectPin(AVS pin, WebEngine webEngine) {
+    public void selectPin(String name, WebEngine webEngine) {
         if (webEngine.getDocument() != null) {
-            webEngine.executeScript("jumpToMarker('" + pin.getName() + "')");
+            webEngine.executeScript("jumpToMarker('" + name + "')");
         } else {
             System.out.println("webEngine is NULL");
         }

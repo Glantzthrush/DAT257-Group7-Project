@@ -170,6 +170,11 @@ public class HomeController {
      });
     }
 
+    public WebEngine getWebEngine() {
+        return webView.getEngine();
+    }
+
+
     public  void updateNearestPins() {
         vBoxNearestPinList.getChildren().clear();
         //System.out.println("update nearest pins");
@@ -215,7 +220,7 @@ public class HomeController {
 
     public void selectCity(String municipality) {
             bridgeAPI.sendData(municipality, webView.getEngine());
-            webView.getEngine().executeScript("map.setZoom(9);");
+
             updateNearestPins();
     }
 
