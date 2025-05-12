@@ -1,54 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.HomeController">
    <children>
-      <ScrollPane fitToWidth="true" layoutX="14.0" layoutY="47.0" prefHeight="286.0" prefWidth="375.0">
+      <ScrollPane fx:id="currentPinScrollPane" fitToWidth="true" layoutX="14.0" layoutY="54.0" prefHeight="323.0" prefWidth="350.0" AnchorPane.bottomAnchor="283.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="54.0">
          <content>
-            <FlowPane fx:id="pinListPane" prefHeight="284.0" prefWidth="365.0" vgap="5.0" />
+            <VBox fx:id="vBoxCitiesList" prefHeight="50.0" prefWidth="348.0" spacing="5.0" />
          </content>
       </ScrollPane>
-      <AnchorPane fx:id="mapPane" layoutX="330.0" layoutY="14.0" prefHeight="317.0" prefWidth="500.0" AnchorPane.leftAnchor="392.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="14.0" />
-      <Label layoutX="14.0" layoutY="14.0" prefHeight="26.0" prefWidth="103.0" text="Nearest pins">
-         <graphic>
-            <ImageView fitHeight="24.0" fitWidth="29.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../images/main/nearestpin.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </Label>
-      <VBox layoutX="14.0" layoutY="368.0" prefHeight="284.0" prefWidth="870.0">
+      <AnchorPane fx:id="mapPane" layoutX="370.0" layoutY="13.0" prefHeight="352.0" prefWidth="519.0" AnchorPane.leftAnchor="370.0" AnchorPane.rightAnchor="7.7999999999999545" AnchorPane.topAnchor="13.0" />
+      <VBox layoutX="14.0" layoutY="380.0" prefHeight="286.0" prefWidth="730.0" AnchorPane.bottomAnchor="8.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="366.0">
          <children>
-            <Label text="current address" />
-            <Label prefHeight="55.0" prefWidth="93.0" text="Avalible materials" />
+            <HBox prefHeight="33.0" prefWidth="306.0" spacing="5.0">
+               <children>
+                  <Label prefHeight="24.0" prefWidth="193.0" text="Nearest pins">
+                     <graphic>
+                        <ImageView fitHeight="24.0" fitWidth="29.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/main/nearestpin.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Label>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+            </HBox>
+            <ScrollPane fx:id="NearestPinScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="274.0" prefWidth="700.0">
+               <content>
+                  <VBox fx:id="vBoxNearestPinList" prefHeight="200.0" prefWidth="750.0" spacing="5.0" />
+               </content>
+            </ScrollPane>
          </children>
       </VBox>
-      <Label layoutX="14.0" layoutY="341.0" text="Current pin">
-         <graphic>
+      <HBox alignment="CENTER_LEFT" layoutX="17.0" layoutY="16.0" prefHeight="37.0" prefWidth="350.0" spacing="5.0" AnchorPane.leftAnchor="14.0">
+         <children>
             <ImageView fitHeight="17.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../images/main/currentpin2.png" />
                </image>
             </ImageView>
-         </graphic>
-      </Label>
-      <MenuButton layoutX="235.0" layoutY="14.0" mnemonicParsing="false" text="Filter">
-         <items>
-            <MenuItem mnemonicParsing="false" text="Action 1" />
-            <MenuItem mnemonicParsing="false" text="Action 2" />
-         </items>
-         <graphic>
-            <ImageView fitHeight="20.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../images/main/filter_icon.png" />
-               </image>
-            </ImageView>
-         </graphic>
-      </MenuButton>
-      <HBox layoutX="630.0" layoutY="28.0" prefHeight="26.0" prefWidth="239.0" spacing="2.0" />
+            <Label prefHeight="37.0" prefWidth="162.0" text="Current City">
+               <padding>
+                  <Insets bottom="10.0" right="20.0" top="10.0" />
+               </padding>
+            </Label>
+            <TextField fx:id="searchBarField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#searchCity" prefHeight="24.0" prefWidth="149.0" promptText="Search City" styleClass="search-field">
+               <font>
+                  <Font size="11.0" />
+               </font></TextField>
+            <Button fx:id="searchBarButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" prefWidth="24.0">
+               <graphic>
+                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true">
+                     <image>
+                        <Image url="@../../images/main/magnifying-glass-16.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+         </children>
+      </HBox>
    </children>
 </AnchorPane>

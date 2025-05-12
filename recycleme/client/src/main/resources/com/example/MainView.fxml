@@ -1,23 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
    <children>
-      <StackPane minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+      <StackPane minHeight="600.0" minWidth="500.0" styleClass="outlineLightGreen" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="5.0">
          <children>
             <BorderPane prefHeight="800.0" prefWidth="1200.0">
                <center>
                   <BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="backgroundDarkestGreen" BorderPane.alignment="CENTER">
                      <left>
-                        <HBox prefHeight="661.0" prefWidth="265.0" styleClass="backgroundDarkestGreen" BorderPane.alignment="CENTER">
+                        <HBox prefHeight="614.0" prefWidth="265.0" styleClass="backgroundDarkestGreen" BorderPane.alignment="CENTER">
                            <children>
-                              <VBox prefHeight="639.0" prefWidth="255.0">
+                              <VBox prefHeight="700.0" prefWidth="273.0">
                                  <children>
                                     <HBox alignment="CENTER_LEFT" prefHeight="83.0" prefWidth="255.0">
                                        <children>
@@ -143,22 +153,16 @@
                      <top>
                         <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="1200.0" styleClass="backgroundDarkestGreen" BorderPane.alignment="CENTER">
                            <children>
-                              <Button fx:id="closeButton" alignment="TOP_LEFT" mnemonicParsing="false" stylesheets="@../../style.css">
+                              <Button fx:id="closeButton" minWidth="30.0" mnemonicParsing="false" prefHeight="20.0" prefWidth="20.0" HBox.hgrow="ALWAYS">
                                  <graphic>
-                                    <ImageView fitHeight="40.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="22.0" fitWidth="23.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../../images/main/CloseButtonIcon.png" />
-                                       </image>
-                                    </ImageView>
+                                       </image></ImageView>
                                  </graphic>
                                  <HBox.margin>
                                     <Insets right="10.0" top="10.0" />
                                  </HBox.margin>
-                                 <styleClass>
-                                    <String fx:value="button-clear" />
-                                    <String fx:value="button-clear:pressed" />
-                                    <String fx:value="button-clear:hover" />
-                                 </styleClass>
                               </Button>
                            </children>
                         </HBox>
@@ -168,9 +172,10 @@
             </BorderPane>
          </children>
       </StackPane>
-      <ToggleButton fx:id="themeButton" layoutY="700.0" mnemonicParsing="false" onAction="#toggleTheme" text="Theme" AnchorPane.bottomAnchor="6.0" AnchorPane.leftAnchor="5.0">
+      <ToggleButton fx:id="themeButton" layoutX="10.0" layoutY="770.0" minWidth="37.0" mnemonicParsing="false" onAction="#toggleTheme" prefHeight="30.0" prefWidth="30.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0">
          <graphic>
-            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
-         </graphic></ToggleButton>
+            <ImageView fx:id="ThemeIcon" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </ToggleButton>
    </children>
 </AnchorPane>
