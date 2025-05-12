@@ -1,6 +1,5 @@
 package com.example;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -13,16 +12,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-
 import javafx.scene.control.TitledPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.image.Image;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.Node;
-import javafx.scene.control.TitledPane;
-import javafx.scene.web.WebView;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 
 
 
@@ -121,14 +114,14 @@ public class MainController {
         }
     }
 
-    public void showQuizStartPage(int score){
+    public void showQuizStartPage(int score, int totalpoints) {
         try {   
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/QuizStartPageView.fxml"));
             Node newContent = loader.load();
 
 
             Object controller = loader.getController();
-            ((QuizStartPageController) controller).setScore(score);
+            ((QuizStartPageController) controller).setScore(score, totalpoints);
             ((QuizStartPageController) controller).setMainController(this);
 
 

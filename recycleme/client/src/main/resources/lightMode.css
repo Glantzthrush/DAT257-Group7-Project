@@ -26,6 +26,28 @@
 }
 
 .titled-pane > .title {
+    -fx-background-color: #e6fae6;
+    -fx-padding: 0 0 6 0;
+    -fx-pref-height: 40px;
+    -fx-alignment: center-left;
+
+    -fx-border-color: #c0dec0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8 8 0 0;
+    -fx-border-insets: 0;
+}
+
+.titled-pane > .content {
+    -fx-background-color: white; 
+    -fx-border-width: 1 1 0 1;
+}
+
+.titled-pane > .title > .text {
+    -fx-fill: #28722a;
+    -fx-translate-y: 0;
+}
+/*
+.titled-pane > .title {
     -fx-background-color: #ECFDF5;
     -fx-alignment: center-left;
     -fx-background-radius: 8 8 0 0;
@@ -36,6 +58,10 @@
     -fx-background-color: white;
     -fx-border-width: 1 0 0 0;
 }
+*/
+
+
+
 .vbox .backgroundDarkestGreen {
     -fx-background-color: #333b46; /* Dark background for horizontal layout items */
 }
@@ -57,6 +83,8 @@
     -fx-text-fill: white; /* White text color */
     -fx-font-size: 18px; /* Font size for the title */
 }
+
+
 
 
 /* Text and Labels */
@@ -175,4 +203,14 @@
     -fx-text-fill: black;
     -fx-border-color: #c0dec0;
     -fx-border-radius: 5;
+}
+
+.tooltip {
+    -fx-background-color: #e8f5e9;
+    -fx-text-fill: #2e7d32;
+    -fx-font-size: 13px;
+    -fx-padding: 10px;
+    -fx-border-color: #66bb6a;
+    -fx-border-width: 1px;
+    -fx-background-radius: 6px;
 }

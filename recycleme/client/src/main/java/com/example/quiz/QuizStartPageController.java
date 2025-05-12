@@ -31,9 +31,8 @@ public class QuizStartPageController {
     }
     
     @FXML
-    public void setScore(int finalScore) {
-        System.out.println("Final score: " + finalScore);
-        this.score.setText("Score: " + finalScore);
+    public void setScore(int finalScore, int totalpoints) {
+        this.score.setText("Score: " + finalScore + "/" + totalpoints);
     }
 
 }

@@ -33,6 +33,7 @@ public class Main extends Application {
         primaryStage.setMaximized(true);
         primaryStage.setMinWidth(1200);
         primaryStage.setMinHeight(800);
+        primaryStage.setFullScreen(true);
         primaryStage.show();
 
     }

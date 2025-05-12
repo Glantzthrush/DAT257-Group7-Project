@@ -186,7 +186,7 @@ public class QuizController implements Observer {
 
 
                         if(model.getItemNumber() == model.getTotalItems()){
-                            mainController.showQuizStartPage(model.getScore());
+                            mainController.showQuizStartPage(model.getScore(), model.getTotalItems());
                             return;
                         }
                 

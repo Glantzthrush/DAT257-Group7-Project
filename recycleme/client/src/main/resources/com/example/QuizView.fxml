@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.quiz.QuizController">
+<AnchorPane prefHeight="660.0" prefWidth="897.0" styleClass="innerStackPaneLighterGreen" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.quiz.QuizController">
    <children>
       <BorderPane prefHeight="631.0" prefWidth="868.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <bottom>
@@ -80,7 +80,7 @@
                   </StackPane>
                   <Pane prefHeight="364.5" prefWidth="868.0">
                      <children>
-                        <ImageView fx:id="itemView" fitHeight="135.0" fitWidth="153.0" layoutX="480.0" layoutY="85.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fx:id="itemView" fitHeight="135.0" fitWidth="153.0" layoutX="385.0" layoutY="110.0" pickOnBounds="true" preserveRatio="true" />
                      </children>
                   </Pane>
                </children>
