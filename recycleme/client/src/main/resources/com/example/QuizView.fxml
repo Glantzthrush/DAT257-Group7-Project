@@ -80,7 +80,7 @@
                   </StackPane>
                   <Pane prefHeight="364.5" prefWidth="868.0">
                      <children>
-                        <ImageView fx:id="itemView" fitHeight="135.0" fitWidth="153.0" layoutX="373.0" layoutY="85.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fx:id="itemView" fitHeight="135.0" fitWidth="153.0" layoutX="480.0" layoutY="85.0" pickOnBounds="true" preserveRatio="true" />
                      </children>
                   </Pane>
                </children>

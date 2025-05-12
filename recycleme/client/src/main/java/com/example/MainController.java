@@ -2,14 +2,20 @@ package com.example;
 
 import java.awt.*;
 import java.io.IOException;
-import java.net.URL;
 import java.util.Objects;
+
+import com.example.quiz.QuizController;
+import com.example.quiz.QuizStartPageController;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+
+import javafx.scene.control.TitledPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
@@ -19,7 +25,6 @@ import javafx.scene.web.WebView;
 import javafx.scene.image.ImageView;
 
 
-/*import javax.swing.text.html.ImageView;*/
 
 public class MainController {
 
@@ -34,6 +39,7 @@ public class MainController {
     
     private HBox currentlyActive = null;
     private boolean isDarkTheme = false;
+
 
     public void initialize() {
         closeButton.setOnAction(e -> Platform.exit());
@@ -82,7 +88,7 @@ public class MainController {
                 setContent("/com/example/HomeView.fxml", "Home");
                 break;
             case "navQuiz":
-                setContent("/com/example/QuizView.fxml", "Quiz");
+                setContent("/com/example/QuizStartPageView.fxml", "Quiz");
                 break;
             case "navGuide":
                 setContent("/com/example/GuideView.fxml", "Guide");
@@ -93,11 +99,21 @@ public class MainController {
     }
 
 
-
-
-    private void setContent(String fxmlPath, String title) {
+    public void setContent(String fxmlPath, String title) {
         try {
-            Node newContent = FXMLLoader.load(getClass().getResource(fxmlPath));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Node newContent = loader.load();
+
+            Object controller = loader.getController();
+
+            if (controller instanceof QuizStartPageController) {
+                 ((QuizStartPageController) controller).setMainController(this);
+
+            }else if (controller instanceof QuizController) {
+                System.out.println("QuizController" + controller);
+                ((QuizController) controller).setMainController(this);
+            }
+
             titledPane.setContent(newContent);
             titledPane.setText(title);
         } catch (IOException ex) {
@@ -105,4 +121,21 @@ public class MainController {
         }
     }
 
+    public void showQuizStartPage(int score){
+        try {   
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/QuizStartPageView.fxml"));
+            Node newContent = loader.load();
+
+
+            Object controller = loader.getController();
+            ((QuizStartPageController) controller).setScore(score);
+            ((QuizStartPageController) controller).setMainController(this);
+
+
+            titledPane.setContent(newContent);
+            titledPane.setText("Quiz");
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
 }

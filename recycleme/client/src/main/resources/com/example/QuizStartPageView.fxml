@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.quiz.QuizStartPageController">
+   <bottom>
+      <ImageView fx:id="quizImageView" fitHeight="127.0" fitWidth="151.0" pickOnBounds="true" preserveRatio="true" styleClass="nav-item" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@../../images/quiz/startquizbutton.png" />
+         </image>
+      </ImageView>
+   </bottom>
+   <center>
+      <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Text fx:id="score" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome to RecycleMe quiz!">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font></Text>
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

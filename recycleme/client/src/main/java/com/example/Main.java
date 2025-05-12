@@ -1,17 +1,13 @@
 package com.example;
 
+import java.util.Objects;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.Parent;
-import javafx.scene.web.WebView;
-import javafx.stage.Stage;
+import javafx.scene.Scene;
 import javafx.scene.image.Image;
-
-import javafx.scene.web.WebEngine;
-
-import java.net.URL;
-import java.util.Objects;
+import javafx.stage.Stage;
 
 public class Main extends Application {
     private static Scene mainScene;
@@ -22,11 +18,11 @@ public class Main extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("/com/example/MainView.fxml"));
         mainScene = new Scene(root);
         mainScene.getStylesheets().clear();
-        mainScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/lightMode.css")).toExternalForm());
+      mainScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/lightMode.css")).toExternalForm());
 
 
-        // css file
-        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+      // style.css filen
+     // mainScene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
 
 
         // Icon

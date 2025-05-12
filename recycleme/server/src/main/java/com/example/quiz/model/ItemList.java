@@ -25,6 +25,10 @@ public class ItemList implements Serializable, Visitable {
         items.remove(item);
     }
 
+    public int getTotalItems() {
+        return items.size();
+    }
+
     @Override
     public void accept(Visitor visitor) {
         visitor.visit(this);
